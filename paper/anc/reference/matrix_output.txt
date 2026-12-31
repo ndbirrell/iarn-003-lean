@@ -1,0 +1,2 @@
+explicit zero-loss witness, p, q, L 0.8318775140133003 0.04238805970149263 6.064468349046488e-32
+PASS 3000 plane tuples and 3000 ambient rank-three tests
