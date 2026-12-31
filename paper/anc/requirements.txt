@@ -1,0 +1,5 @@
+# Optional, for numerical checks and simulations only
+numpy==2.3.5
+
+# Optional for figures only
+reportlab==4.4.10
