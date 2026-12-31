@@ -1,0 +1,118 @@
+\section{The four-state game}\label{sec:game}
+We now fix $r=2$, $d=D+2\ge3$. The four equally probable inputs are $i=(x,y)\in\{\pm1\}^2$. A binary question asks for $f_j(i)=x,y,xy$ with equal probability. Write $O_j$ for the corresponding Hermitian contraction and put
+\begin{align}
+ M_j&=\av f_j(i)\rho_i,\qquad \beta_j=\norm{M_j}_1,\nonumber\\
+ p&=\half+\tfrac16\sum_{j=1}^3\tr(O_jM_j)
+ \le\half+\tfrac16\sum_{j=1}^3\beta_j .
+ \label{eq:binary}
+\end{align}
+The upper bound is attained by signing each $M_j$. In the exclusion setting a positive operator valued measure (POVM) $(E_i)$ names an input. A match is an error. The score, for penalty $\gamma>0$, is
+\begin{equation}
+ T_\gamma=p-\gamma L,\qquad L=\sum_i\tr(E_i\rho_i).
+ \label{eq:score}
+\end{equation}
+Thus the conditional probability of a match is $L/4$. We suppress $\gamma$ in the value functions.
+
+Our null allows a mixture of exclusion measurements with at most three outcomes, followed by classical processing. Pre-sample an output for each internal outcome before receiving the input. In each resulting component at most three labels have nonzero effects. The omitted label can change between components. The number of monitor outcomes is unrestricted. Failure of the null tests only the designated exclusion setting. In particular, it need not certify nonprojectivity in the ambient dimension.
+
+We may refine a mixed tuple by drawing a pure state for each input before the input is chosen, keeping the original measurements. This preserves scores and mean populations. Each pure tuple spans at most four dimensions. Choosing the leading $k$ directions of its average minimizes the leakage at rank $k$. Compressing the measurements to the span and padding them back preserves their statistics. Hence for $d\ge4$ all $\Phi_k$ with $k\le4$ are independent of $d$. Four orthogonal letters achieve $p=1$, $L=0$ using just two exclusion labels. All terms with $k>4$ in Theorem~\ref{th:monitor} can therefore be replaced by $k=4$, $x_4=0$.
+
+\subsection{The exact three-dimensional bound}
+A trit can convey three of four messages distinctly. Its optimal mean success in the binary game is $5/6$. Any deterministic encoding must merge two letters, which differ on two questions, and a single merger attains this cost. In probability coordinates $W=\sum_{ij} f_j(i)\Pr(+|i,j)=12p-6$ this gives $W\le4$. Table V of Ref.~\cite{facet} counts facet classes for this scenario. For clarity, we give a direct facet argument for this particular inequality. To see the dimension of its equality face, vary the tie decisions for each merged pair. In each question column the differences span the three-dimensional span of $e_i+e_l$ over pairs crossing that partition (the edges of $K_{2,2}$). Varying the pair also permutes the three column scores $(2,1,1)$, adding two directions. The origin and the twelve coordinate vectors are attainable with two messages, so the classical polytope is full dimensional. These eleven directions therefore suffice. We give an analytic quantum bound with its equality conditions.
+
+\begin{theorem}[Qutrit decoding]\label{th:three}
+On a three-dimensional system $p\le7/8$. Equality fixes the preparations almost surely over the seed, up to a unitary and relabeling, to three pure trine states in a plane and a pure state orthogonal to it. For fixed labeled states the optimal binary effects are unique. The unitary and relabeling may depend on the seed. The bound is attainable with $L=0$ under the null.
+\end{theorem}
+
+\begin{proof}
+A traceless Hermitian $3\times3$ matrix can be signed optimally by $\pm(2P_j-I)$ with $P_j=\proj{v_j}$ of rank one. This includes zero eigenvalues by a choice of signs on the kernel. Take such signings for the three $M_j$. Define
+\begin{equation}
+ A=\sum_j P_j,\qquad B_j=A-2P_j .
+\end{equation}
+Write $t\ge u\ge w$ for the eigenvalues of $A$, of sum three, and $s_j\ge h_j\ge-r_j$ for those of $B_j$. Rank-one interlacing gives $h_j\ge w$. Since $-P_j\preceq B_j\preceq\sum_{\ell\ne j}P_\ell$, we have $0\le r_j\le1$.
+
+Optimize the state of each letter against these signings. The identity terms sum to zero over letters. The four sign triples have constant parity. After removing a common factor two the four operators to be maximized are either $-A,B_1,B_2,B_3$ or their negatives. Taking largest eigenvalues in Eq.~\eqref{eq:binary} gives
+\begin{align}
+ p&\le\half+f/12,\nonumber\\
+ f&=\sum_j s_j-w\quad\text{or}\quad t+R,\qquad R=\sum_j r_j.
+ \label{eq:two}
+\end{align}
+
+\emph{First parity.} Suppose $\sum_j s_j-w\ge9/2$. Denote three-term means by bars. Then $\bar s\ge3/2+w/3$, $\bar h\ge w$ and $\bar r=\bar s+\bar h-1\ge1/2+4w/3$. Consequently
+\begin{align}
+ 15/2+7w&\le 3(\bar s^2+\bar h^2+\bar r^2)
+ \le\sum_j\tr B_j^2\nonumber\\
+ &=12-\tr A^2\le15/2+3w-3w^2/2.
+ \label{eq:first}
+\end{align}
+The identity follows by expanding the three squares. The last inequality uses $t+u=3-w$. Thus $w=0$, $t=u=3/2$, and equality is necessary throughout.
+
+\emph{Second parity.} Let $U$ have columns $v_j$, put $G=U^\dagger U$, and write $\E_j$ for expectation in the spectral distribution of $G$ at coordinate $j$. Its variable $x$ has mean one. For $r=r_j>0$ the negative eigenvalue of $A-2P_j$ gives
+\begin{align}
+ \E_j\frac{x}{x+r}
+ &=\bra{v_j}(A+rI)^{-1}\ket{v_j}=\half,\nonumber\\
+ \E_j\frac{(x-r)^2}{x+r}&=1-r .
+ \label{eq:resolvent}
+\end{align}
+The first identity uses $U^\dagger(A+rI)^{-1}U=G(G+rI)^{-1}$ and the rank-one eigenvalue equation. The second follows by expanding the numerator. Using $x\le t$ and subtracting $(1-r)^2$ yields
+$\var_j x\le(1-r)(t-1+2r)$. This also holds at $r=0$ by $x^2\le tx$. Summing and using concavity in $r$ gives
+\begin{align}
+ \tfrac32(t-1)^2&\le\tr A^2-3\nonumber\\
+ &\le(3-R)(t-1+2R/3).
+ \label{eq:second}
+\end{align}
+If $R\ge9/2-t$, the last expression decreases with $R$ on this interval and is at most $(t-3/2)(2+t/3)$. It falls short of the lower bound by $(7t^2-27t+27)/6>0$. This excludes the second parity at equality.
+
+\emph{Equality.} We have $A=3\Pi/2$ for a plane $\Pi$. Hence $G=3(I-zz^\dagger)/2$ with $|z_j|^2=1/3$ by the unit diagonal. Rephasing the $v_j$ gives a trine. Each maximizing eigenspace is simple, so the states are $\rho_0=I-\Pi$ and $\rho_j=\Pi-P_j$ for $j=1,2,3$. Here question $j$ pairs $0$ with $j$. The signed differences are invertible. The effect for that pair must be $\rho_0+\rho_j$, with complement $P_j$. These measurements succeed perfectly on letter $0$ and with mean $5/6$ on the trine, attaining $7/8$. For exclusion take $E_0=\Pi$, $E_1=I-\Pi$ and the other effects zero. Alternatively, use $2P_j/3$ on the plane and assign its complement to one of the three labels. Both attain zero loss. Averaged equality forces equality almost surely.
+\end{proof}
+
+\subsection{The cost of an imperfect three-dimensional fit}
+
+\begin{lemma}[Three-dimensional fit]\label{lem:rank}
+For any rank-three projector $P$ in any ambient dimension, let $q=q_P$. The binary success satisfies all three bounds
+\begin{align}
+ p&\le 0.895775+0.95q,\nonumber\\
+ p&\le 0.88975+(9/8)q,\nonumber\\
+ p&\le 7/8+6q.\label{eq:rank}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We outline the reductions. Appendix~\ref{sec:rankdetails} supplies the algebra and the polynomial sign checks. Refine into pure tuples and choose the best three-dimensional fit in each. Compress or pad to four dimensions. A signing of $M_j$ can be chosen as a traceless reflection since each sign occurs twice. In a three-plus-one decomposition its upper block has eigenvalues $1,-1,\lambda_j$ and its off-diagonal column $K_j$ has squared norm $1-\lambda_j^2$.
+
+For the first two lines one keeps the variance of the four exterior populations in the blockwise Cauchy--Schwarz estimate and uses the best-fit condition on the mean off-diagonal block. The last line uses a different feature. Set $W=\sum_j\norm{K_j}^2$. Normalizing the three-dimensional projections and using the compressed signings gives a score $p'$ with
+\[
+ p\le p'+q+\tfrac13\sqrt{qW}.
+\]
+Randomly round each middle eigenvalue to zero or its sign while preserving its mean. The projected score with $k$ zeros is at most $7/8-k/90$ (Appendix~\ref{sec:rankdetails}). Since $\E k\ge W/2$, the excess over $7/8$ is at most $q+\sqrt{qW}/3-W/180\le6q$. Each line is affine and nondecreasing, hence valid for the original cost and after averaging.
+\end{proof}
+
+\subsection{Optimal auxiliary error coefficients}
+\begin{theorem}[Uniform auxiliaries]\label{th:price}
+Fix $\gamma>0$ and suppose $\Phi_2(x)\le a+bx$ on $[0,1]$, where $b\ge0$. For uniform auxiliaries and $d\ge4$, if $a<1$ and $b\ge0.95$, then
+\begin{equation}
+ T_\gamma\le a+bm+\tfrac12(1-a)Dv .
+ \label{eq:main}
+\end{equation}
+For $d=3$ and $a\le7/8$, every such plane line with $b\ge0$ gives
+\begin{equation}
+ T_\gamma\le a+bm+(7/8-a)v .
+ \label{eq:one}
+\end{equation}
+In both cases the coefficient of $v$ is the smallest possible at that intercept even if $b$ can be increased.
+\end{theorem}
+
+\begin{proof}
+For $d\ge4$, Corollary~\ref{cor:dual} requires only $A_3(b)\le(1+a)/2$, since all higher ranks have $A_k(b)=1$. For $b\ge9/8$ this follows from Lemma~\ref{lem:rank} and $a\ge1/2+\sqrt5/8>0.7795$, attained as a lower bound by a planar equatorial trine and the opposite pole at zero loss (Appendix~\ref{app:plane}).
+
+For the remaining slopes use the four-dimensional construction in Sec.~\ref{sec:app}, Eq.~\eqref{eq:witness}, with zero loss, plane cost $e_*=0.0423880597\ldots$ and success at least $p_*>0.8318388$. Hence $a\ge p_*-be_*$. At $b=0.95$ and $9/8$, respectively,
+\begin{align*}
+ 0.895775&<(1+p_*-0.95e_*)/2,\\
+ 0.88975&<(1+p_*-(9/8)e_*)/2 .
+\end{align*}
+The function $A_3$ is convex as a supremum of affine functions of $b$. Interpolation bounds it by $(1+p_*-be_*)/2$ between these endpoints. This argument applies to any valid plane line, including one that does not touch $\Phi_2$.
+
+Passing four orthogonal states and sacrificing two auxiliaries gives $m=0$, $v=2/D$, $T_\gamma=1$, forcing the stated coefficient. For $d=3$ use Theorem~\ref{th:three} and $A_3(b)=7/8$, attainable at $m=0$, $v=1$.
+\end{proof}
+
+Using only the trivial bound one above rank two would double the coefficient in Eq.~\eqref{eq:main}. The slope cutoff is sufficient. We make no claim that the plane line or the cutoff is optimal. Equation~\eqref{eq:one} concerns an exact three-dimensional signal. Section~\ref{sec:robust} gives the extra condition needed to keep its coefficient with imperfect confinement.

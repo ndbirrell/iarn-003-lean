@@ -1,0 +1,89 @@
+\section{Eliminating the monitor}\label{sec:monitor}
+
+\subsection{Protocol and budgets}
+Let a finite prepare-and-measure game have score $T$ linear in its conditional probabilities. A classical seed may coordinate source and receiver. In each component the entire signal reaching the receiver is a density operator on $\mathbb C^d$, padding a smaller space if necessary. The receiver gets no additional input channel or correlated quantum side information. Locally generated ancillas and postprocessing are unrestricted. Any restriction on the game measurements is imposed in each component. The game preparations may be arbitrary density operators. We assume a nonempty compact set of allowed game measurements, and allow the monitor to be chosen independently.
+
+Choose a class, game or auxiliary, with fixed positive probabilities. Within the game class choose a letter $i$ from a fixed distribution and prepare $\rho_i$. Write $\bar\rho=\av\rho_i$ for the average within a component. Only after handoff choose independently whether to use a game setting or the monitor. Within the auxiliary class prepare $\sigma_j$ with probability $\pi_j$ and always use the monitor. All choices use fresh randomness independent of the seed. The seed has the same law in both classes. Within a class the preparation for a given letter has the same law across subsequent settings. In repeated experiments these requirements apply conditional on the preceding record. Crucially, on monitor trials the receiver sees the same command in both classes. The source cannot anticipate the game setting.
+
+Let $D$ be the number of auxiliary letters, $1\le D<d$, and put $r=d-D$. Order the probabilities $0<\pi_1\le\cdots\le\pi_D$. The monitor has a pass effect $S$ and identification effects $F_j$ with
+$S+\sum_j F_j\preceq I$. The remaining effect is invalid. The two error rates are
+\begin{align}
+ m&=1-\tr(S\bar\rho),\nonumber\\
+ v&=1-\sum_{j=1}^D\pi_j\tr(F_j\sigma_j).
+ \label{eq:errors}
+\end{align}
+We use the same symbols after averaging over the seed, indicating the average explicitly when needed. An invalid output always costs one on the monitor. Define $\G_d(M,V)$ as the maximum score subject to $m\le M$ and $v\le V$ after averaging.
+
+For the game alone, let $\Phi_k(x)$ be the maximum score with mean population at most $x$ outside a rank-$k$ subspace. The plane or subspace may depend on the component. Thus for a projector $P$ the component cost is
+$q_P=1-\tr(P\bar\rho)$, and the constraint is $\E q_P\le x$. Unless stated otherwise each $\Phi_k$ uses the same ambient dimension $d$. The budgets lie in $[0,1]$. A plane here and below is a complex two-dimensional subspace. The population constraint is a mean over letters and components. It places no cap on an individual letter. Shared randomness gives compact convex sets of attainable tuples by taking finite-dimensional convex hulls. In particular the value functions are nondecreasing, concave and upper semicontinuous.
+
+\subsection{Spectral reduction}
+Put $C_k=\sum_{j=1}^{k-r}\pi_j$ for $r\le k\le d$, with $C_r=0$. These costs are those of missing the $k-r$ least likely auxiliaries.
+
+\begin{theorem}[Exact monitor reduction]\label{th:monitor}
+Optimizing over the auxiliary preparations and the common monitor gives
+\begin{equation}
+ \G_d(M,V)=\max_{w_k,x_k}\sum_{k=r}^d w_k\Phi_k(x_k),
+ \label{eq:envelope}
+\end{equation}
+where $w_k\ge0$, $\sum_k w_k=1$, $0\le x_k\le1$, and
+\begin{equation}
+ \sum_k w_k x_k\le M,\qquad \sum_k w_k C_k\le V .
+ \label{eq:budgets}
+\end{equation}
+In particular, equal auxiliary probabilities minimize the null optimum at fixed $M,V$.
+\end{theorem}
+
+\begin{proof}
+For a fixed pass effect, let $s_1\ge\cdots\ge s_d$ denote its eigenvalues. The maximal success of the auxiliary test is
+\begin{equation}
+ \max_{\sigma,F}\sum_j\pi_j\tr(F_j\sigma_j)
+   =\sum_{j=1}^D \pi_j(1-s_{r+j}).
+ \label{eq:weights}
+\end{equation}
+Indeed, for any subset $J$ of $\ell$ labels take one top eigenvector of each $F_j$ in the subset. Extend their span to a rank-$\ell$ projector $\Pi$. Then
+\begin{align}
+ \sum_{j\in J}\tr(F_j\sigma_j)
+ &\le\sum_{j\in J}\norm{F_j}_\infty
+ \le\tr\Big(\Pi\sum_{j\in J}F_j\Big)\nonumber\\
+ &\le\tr[\Pi(I-S)]
+ \le\sum_{i=d-\ell+1}^d(1-s_i).
+ \label{eq:fan}
+\end{align}
+The last step is the variational eigenvalue principle~\cite{fan}. Apply this estimate to $J=\{j,\ldots,D\}$, multiply by $\pi_j-\pi_{j-1}$ with $\pi_0=0$, and sum. For equality send eigenvector $r+j$ as auxiliary $j$ and take its projector times $1-s_{r+j}$ as $F_j$. Unused weight may be invalid.
+
+For $t\in(0,1]$ set $P_t=1_{[t,1]}(S)$, $k_t=\rank P_t$. Layer integration gives
+\begin{align}
+ \int_0^1 q_{P_t}\,dt &= m,\nonumber\\
+ \int_0^1 C_{\max(r,k_t)}\,dt
+ &=\sum_{j=1}^D\pi_j s_{r+j}\le v .
+ \label{eq:layers}
+\end{align}
+Regard the layers as additional classical components with the same game. Enlarge projectors of rank below $r$ to rank $r$, decreasing or preserving their population cost. Group by rank and take the mean cost within each group as $x_k$. This gives the upper bound in Eq.~\eqref{eq:envelope}.
+
+Conversely, in every component of a strategy for $\Phi_k(x_k)$, pass the corresponding projector. Identify the $d-k$ most likely auxiliaries perfectly in its complement and send the rest inside the pass space. This costs exactly $C_k$. Mixing the strategies proves equality. Finally $C_k\le(k-r)/D$ for every prior, with equality throughout for uniform sampling. This proves the last assertion.
+\end{proof}
+
+The fixed-detector optimization over encodings and the optimum in a projector complement are closely related to Theorems 1 and 2 of Elron and Eldar~\cite{elron}. Sums of effect norms also occur in decoding power~\cite{decode}. Equation~\eqref{eq:weights} keeps the full residual operator $I-S$. Equation~\eqref{eq:envelope} couples its spectrum to the game and both observed budgets.
+
+For example, at fixed game states with eigenvalues $r_1'\ge\cdots\ge r_d'$ of $\bar\rho$, and $b,c\ge0$, one obtains
+\begin{align}
+ \min_{S,F,\sigma}(bm+cv)
+ &=\min_{r\le k\le d}\Big(b\sum_{i>k}r_i'+cC_k\Big)\nonumber\\
+ &=\sum_{j=1}^D\min(br_{r+j}',c\pi_j).
+ \label{eq:fixed}
+\end{align}
+The first identity follows from the layer argument and passing the leading $k$ directions. The increments $c\pi_j-br_{r+j}'$ are nondecreasing, proving the second.
+
+\begin{corollary}[Sharp error coefficient]\label{cor:dual}
+Set $A_k(b)=\max_{0\le x\le1}[\Phi_k(x)-bx]$. For $b\ge0$ and $a\ge A_r(b)$, the smallest nonnegative $c$ such that $T\le a+bm+cv$ for every strategy is
+\begin{equation}
+ c_*=\max_{r<k\le d}\frac{[A_k(b)-a]_+}{C_k},
+ \qquad [y]_+=\max(y,0).
+ \label{eq:dual}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use $\Phi_k(x)\le a+bx+c_* C_k$ in Theorem~\ref{th:monitor}. Necessity follows by using a single rank and the complementary encoding from the proof.
+\end{proof}

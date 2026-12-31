@@ -1,0 +1,317 @@
+\section{Sequential testing and prospective power}\label{sec:statistics}
+
+\subsection{The conditional null}
+
+Let $\mathcal F_{t-1}$ contain the record available before start $t$, including
+all information used for stopping. Index the branches by binary question,
+exclusion, game monitor and auxiliary monitor, in that order. The optional
+audit adds game audit and auxiliary audit as branches five and six.
+Predeclare positive probabilities $\lambda_j$ summing to one. Draw the class
+with probability equal to the sum of its branch probabilities. Within that
+class draw a uniform letter, prepare the signal and only after handoff select
+the branch in the prescribed relative proportions. On a binary trial choose
+uniformly among $x,y,xy$. The draws use fresh randomness independent of the
+component given the past. In particular, the monitor receives the same
+command for both classes, and the preparation law within a class is common
+to all its branches.
+
+Record a loss $X_t\in[0,1]$ on every start. Count a wrong binary answer,
+an exclusion match, a failure to pass a game signal or a failure to identify
+an auxiliary as one on the corresponding branch. A valid success costs zero.
+Count monitor invalids, audit flags and audit invalids as one. For binary
+and exclusion invalids allow any predeclared loss at least $1/2$ and $1/3$,
+respectively. Indeed, fair guessing completes a binary invalid with expected
+loss $1/2$. In each null component pad the set of valid exclusion labels to
+three and distribute the invalid effect uniformly among these labels. The
+completion has at most three labels and adds at most one match per three
+invalids in expectation, even conditional on the letter. Thus the recorded
+mean losses dominate those of a valid completion.
+
+Let $J_t$ denote the selected branch and write
+$\mu_{tj}=\E[X_t\mid\mathcal F_{t-1},J_t=j]$.
+The test requires
+\begin{equation}\label{eq:statnull}
+ w\cdot\mu_t\ge H\qquad\text{almost surely on every start}.
+\end{equation}
+The physical model must hold conditional on the past. In particular, use
+the same conditional distribution of the shared seed in both classes and
+a common rank-$d$ subspace for both classes within each component. For a
+seed-independent price $c$, the bounds $\epsilon_g,\epsilon_p$ can apply
+to exterior populations averaged over this conditional seed distribution.
+One first applies the linear inflation bound to the actual populations in
+each component and then averages. Unconditional averages over complete runs
+do not imply~\eqref{eq:statnull}.
+
+For a plane line $(a,b)$ and price $c$ define
+\begin{align*}
+ B&=b(1+\eta_g), & C&=c(1+\eta_p),\\
+ U&=b(2+1/\eta_g), & V&=c(2+1/\eta_p).
+\end{align*}
+With four branches take $H=1-A$, $A=a+U\epsilon_g+V\epsilon_p$ and
+$w=(1,4\gamma,B,C)$. The factor four converts the match probability to
+$L$. For the audit suppose its trusted failure effect satisfies
+$E\succeq\kappa(I-R)$ on the entire accessible signal space in each
+component, with $R$ the common subspace projector and $0<\kappa\le1$.
+Then the audit failure means divided by $\kappa$ bound the corresponding
+exterior populations. Use $H=1-a$ and append $(U/\kappa,V/\kappa)$ to
+$w$. These two extra losses enter the test on the same footing as the
+monitor errors.
+
+\subsection{Test factors and exact design inputs}
+
+Before confirmation data are taken, fix the line, all coefficients,
+a target vector $p^*$ of branch means, a stake $\xi>0$ and a level
+$0<\alpha<1$. Define the design margin $\delta$ and factors by
+\begin{equation}\label{eq:statfactor}
+ \delta=H-w\cdot p^*,\qquad
+ G_j(X)=1+\xi\left[\delta+\frac{w_j}{\lambda_j}(p_j^*-X)\right].
+\end{equation}
+Check $\min_j G_j(1)>0$. The factors are decreasing in $X$ and
+\[
+ \E[G_{J_t}(X_t)\mid\mathcal F_{t-1}]
+ =1+\xi\left[\delta+\sum_j w_j(p_j^*-\mu_{tj})\right]
+ =1+\xi(H-w\cdot\mu_t)\le1.
+\]
+Thus $P_n=\prod_{t=1}^n G_{J_t}(X_t)$ is a nonnegative supermartingale
+with $P_0=1$. Reject at $T=\inf\{n:P_n\ge1/\alpha\}$.
+For each $n$, $1\ge\E P_{T\wedge n}\ge\Pr(T\le n)/\alpha$.
+Letting $n$ increase proves $\Pr(T<\infty)\le\alpha$ even with drift
+within the conditional model. The guarantee concerns the predeclared test.
+Selecting a favorable test on the same data would require a simultaneous
+error bound.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact planning inputs for $\gamma=2/5$, $\alpha=10^{-5}$ and
+uniform auxiliary labels. All decimals in this table are exact. The audit
+uses $\kappa=.8$.}\label{tab:statdesign}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Baseline 3 & Baseline 8 & Revised 3 & Revised 8 & Audit 3\\
+\midrule
+$a$ & .782533 & .782533 & .782435 & .782595 & .782435\\
+$b$ & 6.259 & 6.259 & 6.028 & 4.057 & 6.028\\
+$c$ & $.876-a$ & $3(1-a)$ & $7/8-a$ & $3(1-a)$ & $7/8-a$\\
+$\eta_g$ & .1 & .1 & .12 & .09 & .15\\
+$\eta_p$ & .2 & .05 & .18 & .043 & .2\\
+$\lambda_1$ & .76 & .75 & .79 & .78 & .60\\
+$\lambda_2$ & .11 & .09 & .10 & .098 & .07\\
+$\lambda_3$ & .115 & .12 & .098 & .092 & .08\\
+$\lambda_4$ & .015 & .04 & .012 & .030 & .012\\
+$(\lambda_5,\lambda_6)$ & --- & --- & --- & --- & $(.22,.018)$\\
+$\xi$ & .0024 & .0015 & .0027 & .00215 & .0015\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number in each column heading of Table~\ref{tab:statdesign} is $d$.
+The revised lines use $(u_0,h)=(.075,.0068)$ and $(.078,.0119)$
+for $d=3$ and $8$, respectively. The baseline uses a common, looser
+line. Both its coefficients exceed those of the revised $d=3$ plane
+line, which holds in all ambient dimensions. At $d=3$ both slopes exceed six, so the baseline price $.876-a$
+is also a valid enlargement of $7/8-a$. For the four-branch designs take
+$\epsilon_g=10^{-6}$ and $\epsilon_p=10^{-4}$ at $d=3$ or $10^{-6}$
+at $d=8$. The alternative means, including any invalid losses, are
+\[
+ p^*_{1:4}=
+ \begin{cases}
+ (.21406,.001,.00005,.003),&d=3,\\
+ (.21406,.001,.0001,.0005),&d=8 .
+ \end{cases}
+\]
+For the audit append $(10^{-6},10^{-4})$ as assumed failure probabilities
+for power calculations only. In column order the margins $10^6\delta$ are
+approximately $985.74$, $686.54$, $1107.52$, $892.99$ and $1078.86$.
+The minimum factors exceed $.856$, $.913$, $.814$, $.896$ and $.554$,
+respectively.
+
+For the two revised designs the exact intercepts $A$ are
+$1173850841/1500000000$ and $30289122496741/38700000000000$.
+At the stipulated game means the intercepts on the game alarm axis
+in Fig.~\ref{fig:operating} are $(.78434-A)/B$, about $262.58$ and
+$378.85$ alarms per million. If independent unit-cost timeouts replace
+the same fraction $r$ on each branch, then the new loss vector is
+$(1-r)p^*+r\mathbf1$. The margins vanish at
+$r=\delta/(\sum_j w_j-w\cdot p^*)$, about $119.81$ and $119.29$ per
+million. This calculation concerns the sign of the population margin.
+It supplies no guarantee of unchanged power.
+
+\subsection{Two upper bounds on missed rejection}
+
+For power calculations assume independent starts with the prescribed
+branch probabilities and conditional means $p_j^*$ on every start.
+An aggregate score alone does not determine these means. Continue the
+hypothetical draws through $N$ even on paths that reject earlier. Put
+$S_n=\log P_n$, $\ell=\log(1/\alpha)$ and index the endpoint distribution
+by $i=(j,x)$ with $x=0,1$. Define
+\begin{align*}
+ r_{j0}&=\lambda_j(1-p_j^*), & r_{j1}&=\lambda_jp_j^*,\\
+ z_{jx}&=\log G_j(x), &
+ K&=\sum_i r_i e^{-z_i/2},\qquad q_i=r_i e^{-z_i/2}/K .
+\end{align*}
+The function $G_j(X)^{-1/2}$ is convex, hence bounded above by the chord
+between its endpoint values. Averaging and using independence gives
+$\E P_N^{-1/2}\le K^N$. Since $T>N$ implies $P_N<1/\alpha$, Markov's
+inequality gives
+\begin{equation}\label{eq:statmarkov}
+ \Pr(T>N)\le M_N,\qquad M_N=\alpha^{-1/2}K^N.
+\end{equation}
+
+For a sharper bound write, for either endpoint law $u=r,q$,
+\[
+ \nu_u=\E_u z,\quad \sigma_u^2=\E_u(z-\nu_u)^2,\quad
+ s_u=\sqrt N\,\sigma_u,\quad
+ \Delta_u=\frac{\E_u|z-\nu_u|^3}{2\sigma_u^2s_u}.
+\]
+The variances here are positive. The i.i.d.\ Berry--Esseen inequality
+with constant $1/2$ (Ref.~\cite{shevtsova}, Eq.~(1) and Corollary~1)
+bounds the uniform normal approximation
+error for $(S_N-N\nu_u)/s_u$ by $\Delta_u$. Differencing the distribution
+functions, using one-sided limits at atoms, bounds the probability of any
+interval of width $w_0$ by $w_0/(s_u\sqrt{2\pi})+2\Delta_u$. Set
+$Y=S_N-\ell$. If $0\le f\le1$ has interval superlevel sets, integrate
+their probabilities over levels from zero to one to obtain
+\[
+ \E_u f(Y)\le \frac{\int_{\mathbb R} f(y)\,dy}{s_u\sqrt{2\pi}}+2\Delta_u.
+\]
+For endpoint losses the likelihood ratio of the full path under $r$
+relative to $q$ is $K^Ne^{S_N/2}=M_Ne^{Y/2}$. Consequently
+$\Pr_r(T>N)\le M_N\E_q[e^{Y/2}\mathbf 1_{\{Y<0\}}]$.
+The integrand has supremum one and area two.
+
+For fractional losses first use
+$\mathbf 1_{\{T>N\}}\le (3-\alpha P_N)_+/2$, where $x_+=\max(x,0)$.
+Conditional on the branches, the right side is convex in each loss
+separately because $P_N$ is separately affine. Apply the chord bound
+successively, using independence, to dominate its expectation by that
+under $r$. Only now change the measure to $q$. The resulting integrand
+$f(y)=e^{y/2}(3-e^y)_+/2$ increases to one at zero and then decreases
+to zero. With $t=e^{y/2}$ its integral is
+$\int_0^{\sqrt3}(3-t^2)\,dt=2\sqrt3$. Thus
+\begin{equation}\label{eq:statconcentration}
+ \Pr(T>N)\le M_N\left(\frac{D_f}{s_q\sqrt{2\pi}}+2\Delta_q\right),
+ \qquad D_f=
+ \begin{cases}
+ 2 & \text{for endpoint losses},\\
+ 2\sqrt3 & \text{for all losses in }[0,1].
+ \end{cases}
+\end{equation}
+The second bound uses the same endpoint moments even when the actual
+loss distribution has interior mass.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Upper bounds on $\Pr(T>N)$, rounded up. The last two columns
+use~\eqref{eq:statconcentration}. The Markov column allows fractional losses.}
+\label{tab:statupper}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & $d$ & $N/10^6$ & Markov & Endpoint & Bounded\\
+\midrule
+Baseline & 3 & 18   & .006911 & .001058 & .001814\\
+Baseline & 8 & 40   & .009636 & .001499 & .002572\\
+Revised  & 3 & 13   & .017084 & .002768 & .004721\\
+Revised  & 8 & 20   & .019484 & .003135 & .005384\\
+Revised  & 3 & 14.5 & .005498 & .000844 & .001439\\
+Revised  & 8 & 21.5 & .009417 & .001462 & .002510\\
+Audit    & 3 & 23   & .005095 & .000976 & .001623\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 13 and 20 million starts the revised bounded-loss guarantees meet
+the baseline Markov limits of $.006911$ and $.009636$, respectively.
+Applying the concentration bound to both designs gives tighter guarantees
+for the full baseline runs than for these shorter runs
+(Table~\ref{tab:statupper}).
+
+\subsection{A lower bound for shortened baseline runs}
+
+Keep the baseline factors, threshold and endpoint alternatives fixed.
+Take $N=10.8$ million for $d=3$ or $24$ million for $d=8$, in each case
+$60\%$ of the full horizon. For $h_0=2.6$ the margin
+$\ell-h_0-N\nu_r+2s_r$ exceeds $.01881$ and $.42234$, respectively.
+Therefore
+\[
+ \Pr_r(S_N\le\ell-h_0)\ge\Phi(-2)-\Delta_r
+ \ge \frac{2e^{-2}}{5\sqrt{2\pi}}-\Delta_r ,
+\]
+where $\Phi$ is the standard normal distribution function. The last step
+follows by integrating the normal tail by parts and bounding $1/x^2$
+by $1/4$ on $x\ge2$ in the remainder.
+
+Some paths in this event have crossed already. Given $T=t\le N$,
+the remaining independent increments must sum to at most $-h_0$ to end
+this low. Apply Markov's inequality to $e^{-2(S_N-S_t)}$ and sum over
+first crossings to obtain
+\[
+ \Pr_r(T\le N,\ S_N\le\ell-h_0)
+ \le F_N=e^{-2h_0}\max\{1,\E_r e^{-2z}\}^N .
+\]
+For $d=3$ one has $\Delta_r<.00226947$ and $F_N<.00599215$.
+For $d=8$ the bounds are $\Delta_r<.00209217$ and $F_N<.00551657$.
+Subtraction gives
+$\Pr_r(T>N)>.01333$ and $>.01398$, respectively, also at every shorter
+horizon. These are bounds for the two specified tests under the stated
+alternatives. They impose no lower limit on the sample size of other tests.
+
+For numerical reproduction one may use outward interval arithmetic on a
+$10^{-42}$ grid, integer powers of $K$ and the inverse moment, and
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with alternating series bounds.
+For $t=(x-1)/(x+1)$ use
+$\log x=2\sum_{k=0}^{49}t^{2k+1}/(2k+1)$ up to an absolute remainder
+$2|t|^{101}/[101(1-t^2)]$. Here $|t|<.34$ for the factors and for
+the arguments in $\ell=5[3\log 2+\log(5/4)]$.
+
+\subsection{Independent first-passage simulations}
+
+The estimates in Table~\ref{tab:statpassage} count crossings at any start
+through $N$. For endpoint losses sample independent increments from
+$q_i^{(\tau)}=r_i e^{-\tau z_i}/K_\tau$,
+$K_\tau=\sum_i r_i e^{-\tau z_i}$. Give a path weight zero at its first
+crossing and weight $K_\tau^N e^{\tau S_N}$ if it survives through $N$.
+The likelihood ratio gives mean $\Pr_r(T>N)$. Report the sample mean
+and the sample standard deviation divided by the square root of the path
+count. The standard errors quantify Monte Carlo sampling alone.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Estimated misses per $10\,000$ experiments of up to $N$ starts,
+with Monte Carlo standard errors in the same units. Each row uses $12\,000$
+paths except the 14.5 and 21.5 million rows, which use $8\,000$ each.}
+\label{tab:statpassage}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & $d$ & $N/10^6$ & $\tau$ & $10^4\widehat{\Pr}(T>N)$ & $10^4$ standard error\\
+\midrule
+Baseline & 3 & 10.8 & .32 & 654.17 & 8.89\\
+Baseline & 8 & 24   & .32 & 806.30 & 10.39\\
+Baseline & 3 & 18   & .61 & 3.83 & .077\\
+Baseline & 8 & 40   & .59 & 5.73 & .114\\
+Revised  & 3 & 13   & .58 & 11.68 & .222\\
+Revised  & 8 & 20   & .56 & 13.64 & .259\\
+Revised  & 3 & 14.5 & .61 & 2.77 & .072\\
+Revised  & 8 & 21.5 & .61 & 5.47 & .134\\
+Audit    & 3 & 23   & .50 & 1.54 & .055\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At step $n$ with gap $h=\ell-S_n>0$, draw multinomial counts for
+$\min\{N-n,\lceil h/z_{\max}\rceil\}$ starts, where
+$z_{\max}=(1+10^{-11})\max_i z_i>0$. In exact arithmetic no crossing
+is possible before the last step of this block. After each block,
+recompute the log sum from cumulative counts and test for crossing,
+including at $N$.
+
+In Python 3.12.16 with NumPy 2.3.5, start a fresh Philox generator
+per row. Order categories by increasing $r_i$, assigning the remainder
+to the last. Seed with $(802013,f,d,k)$, where $f=60$ for the first
+two rows and $100$ otherwise, and $k=0,1,2$ for baseline, revised and
+audit. Append the integer $N$ for the two $8\,000$-path rows.
+Each sweep uses one vectorized multinomial call to draw one block
+per active path, preserving original path order as paths finish.
+
+The 13 and 20 million runs miss about $3.05$ and $2.38$ times as often
+as the full baselines under these laws. The longer revised runs show
+the sensitivity to run length. The guarantees are independent of simulation.

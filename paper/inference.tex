@@ -1,0 +1,197 @@
+\section{Using the observed rates}\label{sec:exp}
+
+\subsection{What is lost by combining the two game rates?}
+Tavakoli \emph{et al.}~\cite{tav} reported $0.78514\pm0.00005$ (statistical) $\pm0.00010$ (systematic) for the witness with penalty $1/5$ [Eqs.~(15), (16), and (19) of their preprint]. Their second term uses the sum of four match probabilities, as in Eq.~\eqref{eq:score}. We use their central value only to set the scale. Consider the hypothetical population rates
+\begin{equation}
+ p_0=0.78594,\qquad L_0=0.004,\qquad T_0=p_0-L_0/5 .
+ \label{eq:means}
+\end{equation}
+That central value alone specifies neither rate. To realize the pair with four outcomes, use tetrahedral qubit states and half their orthogonal-complement projectors for exclusion. Optimal binary readout gives $(1+1/\sqrt3)/2$ and the exclusion loss vanishes. Independently mix each readout with random guesses to obtain Eq.~\eqref{eq:means}. Orthogonal auxiliaries allow independent adjustment of both monitor errors.
+
+\begin{proposition}[Separation of the two tests]\label{prop:separation}
+In the exact signal model with $d=D+2\ge4$ and uniform auxiliaries, let $\theta=Dv/2$. For every $0\le m\le0.0005$ and
+\begin{equation}
+ 0.00680-13.6m\le\theta\le0.00682-13.6m,
+ \label{eq:separation}
+\end{equation}
+a three-outcome simulation reproduces $(T_0,m,v)$ but none reproduces $(p_0,L_0,m,v)$.
+\end{proposition}
+
+\begin{proof}
+At $m=0$ combine perfect play with weight $0.00680$ and planar play with $u=0.1058$ as defined in Appendix~\ref{app:plane}. The latter achieves $T_{1/5}>0.78367$. At $m=0.0005$ take the cyclic strategy in Appendix~\ref{sec:examples} with $z=0.16817$ and $v=0$. Both mixtures exceed $T_0$ and can reach it exactly by diluting the binary readout with fair guesses. Mixing the two strategies fills the lower edge of Eq.~\eqref{eq:separation}. Randomly invalidating some auxiliary identifications raises $v$ without affecting $m$.
+
+For the converse choose $(\gamma,u_0,h)=(0.386,0.08658,0.02)$ in Eq.~\eqref{eq:recipe}. Rounding its global coefficients up to $a=0.782914$, $b=2.954$ and using Theorem~\ref{th:price} gives
+\begin{align*}
+ p&\le 0.782914+2.954m+0.217086\theta+0.386L_0 .
+\end{align*}
+This expression increases with $\theta$. Its values at the endpoints of the upper edge are $0.78593852652$ and $0.78593934172$, both strictly below $p_0$. Affinity proves the assertion.
+\end{proof}
+
+At $d=4$, $D=2$, $m=0$ and $v=\theta=0.00680$, three outcomes suffice for
+$T_0=0.78514$. For any such simulation, put $p=T_0+L/5$ and replace $L_0$
+by $L$ above. This gives a population bound, without claiming sharpness or
+experimental precision,
+\[
+ \frac L4\ge
+ \frac{0.78514-0.782914-0.217086(0.00680)}{4(0.386-0.2)}
+ =\frac{312423}{310000000}\simeq0.001007816129>0.001=\frac{L_0}4 .
+\]
+
+\begin{table}[htbp]
+\caption{\label{tab:windows}Sufficient bounds in $\theta=Dv/2$ at the hypothetical rates in Eq.~\eqref{eq:means}. Between columns two and three inclusive the conventional score can be matched but the pair cannot. The gap between columns three and four remains undecided by these tests. A dash means that the pair is attainable already at zero.}
+\par\medskip\centering\small
+\begin{tabular}{rccc}\toprule
+$10^6m$ & Score possible & Pair excluded & Pair possible\\
+ & from & through & from\\\midrule
+ 25 & 0.00558 & 0.00816 & 0.00824\\
+ 50 & 0.00502 & 0.00739 & 0.00754\\
+100 & 0.00418 & 0.00621 & 0.00650\\
+200 & 0.00289 & 0.00436 & 0.00493\\
+300 & 0.00181 & 0.00279 & 0.00366\\
+400 & 0.00085 & 0.00138 & 0.00253\\
+500 & 0 & 0.00006 & 0.00151\\
+660 & 0 & --- & 0
+\\\bottomrule
+\end{tabular}
+
+\end{table}
+
+Table~\ref{tab:windows} gives wider intervals at selected alarm rates. For example, at 100 alarms per million game monitor trials, $\theta=0.005$ separates the two tests. The same $\theta$ corresponds to $v=0.005$ for $d=4$ and $v=0.005/3$ for $d=8$. At 660 alarms per million there is a simulation for the pair even at zero auxiliary error. Invalidating passes or identification outcomes can increase either error. The supremum of alarm rates allowing a separation for this pair thus lies in $[0.00050,0.00066]$.
+
+For the exclusion column put $t=1-\theta$, $y=m/t$, $\ell=\sqrt{L_0/t}$ and $s=\ell+y/2+2\sqrt{y/3}$. Where $0<s<u_*$ and $m>0$, use $u_0=s$, $h=\sqrt y$ and $\gamma=J'(s)/(2\ell)$ in Eq.~\eqref{eq:recipe}. Subject to the global checks there and $a<1$, Theorem~\ref{th:price} gives
+\begin{align}
+ p&\le\theta+t(a+by+\gamma\ell^2)\nonumber\\
+  &=\theta+t[J(s)+1.52y].
+ \label{eq:tworates}
+\end{align}
+Appendix~\ref{sec:examples} checks the hypotheses and the two constructive columns. The smallest margin in the loss of a constructed pair is about $1.37\times10^{-10}$. The exact decimal inputs matter. The table describes populations. With finite data one must fix a line before confirmation or account for the choice by simultaneous inference.
+
+\subsection{Imperfect confinement}\label{sec:robust}
+One extra accessible direction can defeat the test. In $D+3$ dimensions pass a three-dimensional space carrying the trine and orthogonal fourth state. Identify the $D$ auxiliaries perfectly in its complement. This attains $7/8$ under the null even at $m=v=0$. A separate record of which class was sent would also defeat the inference.
+
+For a quantitative alternative let the physical signal have arbitrary finite dimension at least $d$. In each component fix one rank-$d$ projector $R$ common to both classes. Set
+\begin{align}
+ \delta_g&=\tr[(I-R)\bar\rho],\nonumber\\
+ \delta_p&=\sum_j\pi_j\tr[(I-R)\sigma_j].
+ \label{eq:eps}
+\end{align}
+Assume $\E\delta_g\le\epsilon_g$, $\E\delta_p\le\epsilon_p$ over the common seed. In sequential use these inequalities must hold conditional on each prior history. There is no commutation assumption.
+
+\begin{proposition}[Exterior population]\label{prop:robust}
+Let the labels be uniform. Take a plane line $a+bq$ valid in the full physical space, $a<1$. Use a fixed auxiliary coefficient
+\begin{equation}
+ c=\begin{cases}
+ D(1-a)/2 & d\ge4,\ b\ge0.95,\\
+ [7/8-a]_+ & d=3,\ b\ge6 .
+ \end{cases}
+ \label{eq:c3}
+\end{equation}
+For arbitrary positive $\eta_g,\eta_p$ put
+\begin{align}
+ A&=a+b(2+\eta_g^{-1})\epsilon_g
+       +c(2+\eta_p^{-1})\epsilon_p,\nonumber\\
+ B&=b(1+\eta_g),\qquad C=c(1+\eta_p).
+ \label{eq:ABC}
+\end{align}
+Then under the null
+\begin{equation}
+ T_\gamma\le A+Bm+Cv .
+ \label{eq:robust}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work first in one seed. Compress only the monitor calculation to $R$. The identification effects $RF_jR$ and subnormalized states $R\sigma_jR$ satisfy Eq.~\eqref{eq:fan} inside $R$, since each subnormalized state still has trace at most one. Integrating the layers of $RSR$ gives the costs
+\begin{align*}
+ \widetilde m&=1-\tr(SR\bar\rho R),\\
+ \widetilde v&=1-\sum_j\pi_j\tr(F_jR\sigma_jR).
+\end{align*}
+The integrated auxiliary sacrifice is at most $\widetilde v$. The layers are projectors on the original signal space. Game measurements and preparations are unchanged.
+
+At rank at most two, enlarge to a plane if necessary. At rank three for $d\ge4$ use the comparison in Theorem~\ref{th:price}. Higher ranks are bounded by one. For $d=3$ the only rank-three layer is $R$ itself. Its auxiliary sacrifice is one and Lemma~\ref{lem:rank} gives
+\[
+ T_\gamma\le7/8+6\delta_g\le a+b\delta_g+c .
+\]
+This is why there is no $\sqrt{\epsilon_g}$ term in $c$ here. The exact-dimension conclusion for arbitrary $b$ would not justify this step. Integration yields $T_\gamma\le a+b\widetilde m+c\widetilde v$.
+
+For an effect $E$ and state $\rho$ let $x=1-\tr(E\rho)$, $\delta=\tr[(I-R)\rho]$. Then
+\begin{align}
+ 1-\tr(ER\rho R)&=\delta+\norm{\sqrt{I-E}\,R\sqrt\rho}_{\FF}^2\nonumber\\
+ &\le\delta+(\sqrt x+\sqrt\delta)^2\nonumber\\
+ &\le(1+\eta)x+(2+1/\eta)\delta .
+ \label{eq:inflate}
+\end{align}
+The middle step uses the triangle inequality after writing $R=I-(I-R)$. Apply this to $S,\bar\rho$, and then separately to each $F_j,\sigma_j$ and average. The resulting bound is affine in the actual $\delta_g,\delta_p$. Only now average over the seed and insert the two allowances.
+\end{proof}
+
+\subsection{Physical meaning of the assumptions}
+An exact $d$-level model is justified if the entire input to the receiver is the output of a common channel with $d$-dimensional input. Pulling measurements back through that channel proves sufficiency. For example, a trusted interface might pass only three internal levels and reset all other accessible degrees of freedom to a fixed state uncorrelated with the input. A fixed environment marginal by itself permits information in correlations.
+
+A trapped-ion qutrit illustrates the distinction. Leupold \emph{et al.}~\cite{leupold} used fluorescence to distinguish a bright state from a two-dimensional dark space. One could assign the game to the dark plane and the auxiliary to the bright state. This supplies a candidate monitor. It does not bound population in other dark levels, motion, or timing and control records available to the receiver. A test of Eq.~\eqref{eq:robust} needs a separate argument covering these modes. Appendix~\ref{sec:calib} gives a sufficient bound in terms of preparation amplitudes and a counterexample to using only an across-run average.
+
+An alternative uses a trusted audit selected after handoff. If its failure effect $E$ on the entire signal obeys $E\succeq\kappa(I-R)$ for a known $\kappa>0$, the conditional failure rates $r_g,r_p$ bound the exterior means by $r_g/\kappa,r_p/\kappa$. These are observables that enter the test as two more branches (Appendices~\ref{sec:calib} and~\ref{sec:statistics}). An audit can detect every tested exterior basis state with probability $0.8$ and still miss a coherent superposition with certainty. The operator condition therefore needs its own justification. No device calibration is assumed to have achieved the numerical allowances below.
+
+\subsection{A test with finite data}\label{sec:finite}
+Here the null allows one invalid effect alongside at most three valid exclusion labels per component. For every started trial record one loss $X\in[0,1]$. On a valid binary trial take the error indicator, and on valid exclusion take the match indicator. Invalid answers on those two branches may be assigned losses $1/2$ and $1/3$, respectively, or larger values up to one. For binary questions a fair guess costs $1/2$. For exclusion, pad the list of valid labels of the component to size three and complete the invalid effect by assigning it uniformly among those labels. The added match probability is at most $1/3$ per invalid response. Thus these conventions can only reduce the score relative to a valid completion under the null. Monitor invalids cost one. No discarded trials are needed.
+
+Write $\mu=(x_B,x_E,m,v)$ for the four branch means, so the score is $1-x_B-4\gamma x_E$. Define
+\begin{equation}
+ H=1-A,\qquad w=(1,4\gamma,B,C).
+\end{equation}
+The null implies $w\cdot\mu\ge H$. The apparatus may vary with the history provided the model, including the bounds on exterior populations, holds conditional on the observed history, with the seed averages in Proposition~\ref{prop:robust}. Predeclare positive branch probabilities $\lambda_j$ summing to one in the order binary, exclusion, game monitor, auxiliary monitor. Implement the first three by choosing the game class with probability $1-\lambda_4$, then drawing its setting after handoff in their relative proportions.
+
+Fix the penalty, coefficients, design means $p^*$ and stake $\xi>0$ before gathering confirmation data. On branch $j$ use the factor
+\begin{equation}
+ G_j(X)=1+\xi\left[H-w\cdot p^*
+        +\frac{w_j}{\lambda_j}(p^*_j-X)\right].
+ \label{eq:factor}
+\end{equation}
+Require $G_j(1)>0$ for every $j$. Conditional on the prior history, averaging over the fresh branch and its outcome gives $\E[G_j(X)\mid\text{history}]=1+\xi(H-w\cdot\mu)\le1$. The running product starting at one is a nonnegative supermartingale. Ville's inequality bounds the probability of ever crossing $1/\alpha$ by $\alpha$. For related sequential evidence methods see Refs.~\cite{zhang,wills}.
+
+For prospective power only, suppose independent trials have the specified branch means $p^*$. Convexity of $G_j(X)^{-1/2}$ bounds its expectation by the endpoint interpolation. Markov's inequality then gives
+\begin{align}
+ \Pr(\text{no crossing by }N)&\le\alpha^{-1/2}K^N,\nonumber\\
+ K&=\sum_j\lambda_j\left[
+ \frac{1-p_j^*}{\sqrt{G_j(0)}}+\frac{p_j^*}{\sqrt{G_j(1)}}\right].
+ \label{eq:power}
+\end{align}
+Using a Berry--Esseen bound~\cite{shevtsova}, Appendix~\ref{sec:statistics} improves this moment bound by controlling the concentration of the tilted sum of log factors. The distinction between binary losses and arbitrary $[0,1]$ losses matters even at fixed means. The false-positive guarantee does not use the independence assumption made for power.
+
+\begin{table}[htbp]
+\caption{\label{tab:power}Prospective designs at $\gamma=0.4$, $\alpha=10^{-5}$, $p_B^*=0.21406$, $p_E^*=0.001$. Use Eqs.~\eqref{eq:c3} and \eqref{eq:ABC} with the listed exact inputs. The fourth probability is the remainder. The first two miss rows are upper bounds under the specified independent alternatives. The last row is a first-passage estimate with one Monte Carlo standard error for binary losses, in units of $10^{-4}$.}
+\par\medskip\centering\small
+\begin{tabular}{lcc}\toprule
+ & $d=3$ & $d=8$\\\midrule
+$(m^*,v^*)$ & $(.00005,.003)$ & $(.0001,.0005)$\\
+$(\epsilon_g,\epsilon_p)$ & $(10^{-6},10^{-4})$ & $(10^{-6},10^{-6})$\\
+$(u_0,h)$ & $(.075,.0068)$ & $(.078,.0119)$\\
+$(a,b)$ & $(.782435,6.028)$ & $(.782595,4.057)$\\
+$(\eta_g,\eta_p)$ & $(.12,.18)$ & $(.09,.043)$\\
+$B$ & $6.75136$ & $4.42213$\\
+$C$ & $.1092267$ & $.680260245$\\
+$\lambda_1,\lambda_2,\lambda_3$ & $.79,.10,.098$ & $.78,.098,.092$\\
+Stake $\xi$ & $.0027$ & $.00215$\\
+Starts in millions & 13 & 20\\
+Miss, bounded losses & $<.004721$ & $<.005384$\\
+Miss, binary losses & $<.002768$ & $<.003135$\\
+Simulated $\times10^4$ & $11.68\pm.22$ & $13.64\pm.26$
+\\\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\figwidth,alt={Both design points lie inside shaded triangles below descending limits on auxiliary error. In dimension 3 the point is 50 game alarms per million game monitor trials and 0.3 percent auxiliary error. In dimension 8 it is 100 per million and 0.05 percent. The vertical scales differ.}]{operating.pdf}
+\caption{\label{fig:operating}Monitor performance required by the two fixed lines in Table~\ref{tab:power}. The shaded side below each line gives $A+Bm+Cv<0.78434$ for the stated exterior allowances. Dots indicate the hypothetical designs. Vertical scales differ. Outside the shaded region this particular inequality is inconclusive. The lines describe population means and do not include sampling uncertainty.}
+\end{figure}
+
+Table~\ref{tab:power} uses coefficients rounded up from Eq.~\eqref{eq:recipe}. Its inputs include invalid responses in the assumed means. The stake and probabilities were chosen to reduce $K$ subject to positivity. Global optimality is open.
+
+For comparison, two baseline designs at 18 and 40 million starts have moment bounds below $0.006911$ and $0.009636$. Their simulated binary miss probabilities are $(3.83\pm0.08)\times10^{-4}$ and $(5.73\pm0.11)\times10^{-4}$. The moment bounds are about 18 and 17 times those estimates. The shorter runs in Table~\ref{tab:power} meet the same upper limits with new factors, although the simulated miss probabilities increase by factors of about $3.05$ and $2.38$. Appendix~\ref{sec:statistics} compares longer runs at the new settings. These calculations do not use experimental data.
+
+Figure~\ref{fig:operating} illustrates the small margin for additional losses. Suppose an independent timeout replaces a fraction $r$ of responses on every branch with loss one, on top of the assumed means. At the population level the fixed line still separates precisely when
+\[
+ r<\frac{H-w\cdot p^*}{\sum_j w_j-w\cdot p^*}.
+\]
+The cutoffs are approximately 120 and 119 extra timeouts per million starts for $d=3$ and $8$. They depend on this specific replacement model and loss convention. Even below these cutoffs one must recalculate the power.

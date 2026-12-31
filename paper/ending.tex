@@ -1,0 +1,30 @@
+\section{Discussion}\label{sec:end}
+The monitor trades an assumption about leakage from a specified qubit for a bound on the entire signal and a common measurement command. For fixed dimension and mean identification error, equal auxiliary probabilities constrain the receiver most strongly. Once $d\ge4$ the scale is $Dv$. For a fixed observed $v$ increasing the number of auxiliaries makes the constraint weaker, so a larger nominal dimension has a cost. The three-level version uses just a binary monitor.
+
+The two-rate gain is a statement about a particular pair of probabilities. It does not convert a published score into evidence for a new experiment. Before testing this pair one would need to identify the physical handoff, exclude information bypassing it, and measure the attainable rates including invalids. The example with a trusted audit makes explicit how stronger control of the interface could replace two external population allowances.
+
+The leading change in $\Phi_2$ is known at zero, yet its exact positive-cost curve remains open. Determining that curve would make Theorem~\ref{th:local} explicit. At larger costs the example in Sec.~\ref{sec:app} also requires a better understanding of $A_3(b)$ at smaller slopes. The gap in Table~\ref{tab:windows} is a separate question about the joint attainable region of decoding and exclusion.
+
+\section*{Methods}
+The rank and plane estimates are proved in Appendices~\ref{app:plane}--\ref{sec:perturb}. The rate calculations use interval enclosures and explicit constructions. The simulated first-passage probabilities in Appendix~\ref{sec:statistics} use importance sampling and enter none of the proofs.
+
+Formal proofs in Lean~4 with Mathlib cover the twelve numbered results
+in the stated mathematical model, sometimes by different arguments.
+For Appendix~\ref{sec:statistics} they also establish sequential
+validity under the conditional null and check the numerical bounds.
+The refined and shortened-run miss probability bounds assume the
+normal approximation estimates supplied by the i.i.d.\ Berry--Esseen
+inequality~\cite{shevtsova}. Sequential validity and
+the Markov bounds are independent of this input. Application to a
+device requires separate evidence for the physical assumptions.
+
+\section*{Research roles and responsibility}
+N~D~Birrell initiated and directed this work during an investigation of possible tests of semiclassical gravity. He posed the questions and requested counterexample searches, literature comparisons and formal checks. OpenAI language models working through Codex derived the principal results, including the monitor reduction, the rank and leakage bounds, the examples and the prospective statistical tests. They wrote the proofs, Lean formalization, programs, figures and manuscript and ran the computational checks. Codex also implemented a separate reproduction of the simulations. The earlier manuscript identifies the main research model as GPT-6.3 Astra (Ultra reasoning setting). Anthropic Claude Sonnet 5.5 (Medium setting) provided critiques that informed revisions. These model labels follow the project record. The agent name identifies the workflow and implies no institutional endorsement.
+
+Earlier drafts carried N~D~Birrell's byline. This edition identifies him as submitting custodian and credits the AI research agent with the scientific work. He reviewed the documents at a high level. Some technical arguments extend beyond his expertise. He accepts ultimate responsibility for the content and corrections. No independent human verification or certification is claimed.
+
+\section*{Funding and competing interests}
+The custodian is a director of Kintan Pty Ltd. He reports no relevant funding, competing interests or restrictions on sharing this work.
+
+\section*{Data and code availability}
+The \leanproofs{} repository includes the exact design inputs, numerical certificates, programs and simulation results under \texttt{paper/anc/}. No experimental data were collected or reanalyzed. The \comparison{} repository contains the formal statements selected for comparison. The \readerguide{} explains why monitoring auxiliary states can change the inference.

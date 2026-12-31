@@ -1,0 +1,354 @@
+\section{Binary success near a three-dimensional subspace}\label{sec:rankdetails}
+
+Let $\rho_i$ be the four equiprobable preparations, $\bar\rho=\av\rho_i$
+their mean, and $f_1,f_2,f_3$ the signs of the two bits and their parity.
+We write $p$ for the mean probability of answering a uniformly chosen
+binary question correctly. The following bounds apply before subtracting
+the exclusion penalty.
+
+\medskip\noindent\textit{Bounds to be proved.}\enspace
+For any rank-three projector $P$ let $q_P=1-\tr(P\bar\rho)$. Then
+\begin{equation}\label{eq:rd-lines}
+ p\le\min\left\{
+  0.895775+0.95q_P,\quad
+  0.88975+\tfrac98 q_P,\quad
+  \tfrac78+6q_P
+ \right\}.
+\end{equation}
+In particular $p\le 0.88975+(13/8)q_P$. At slope $13/8$ the intercept
+can be reduced to $0.888238$. Each bound also holds for the mean success
+and mean cost when $P$ may depend on a shared random seed.
+
+
+We first give a short proof at slope $13/8$. The smaller slopes require
+keeping track of how unevenly the four letters occupy the discarded
+direction. The line through $7/8$ uses a different feature, the loss in
+qutrit success when the compressed observables have eigenvalues strictly
+between $-1$ and $1$.
+
+\subsection{Reduction to four dimensions and block identities}
+
+For each input draw a pure state from a decomposition of $\rho_i$,
+making all four draws before choosing the input. Keeping the measurements
+and $P$ fixed preserves $p$ and $q_P$ in expectation. For each pure tuple
+we may replace $P$ by a projector onto three leading eigenvectors of the
+tuple mean. This minimizes the cost by the variational principle, so it
+suffices for every line of nonnegative slope. The four vectors span at
+most four dimensions. Compress the binary measurements to that span and
+pad with unused directions to work in $\mathbb C^4$. Denote the optimal
+projector there by $\Pi$, and put $Q=I-\Pi$. Define
+\[
+ t_i=\tr(Q\rho_i),\qquad q=\av t_i,\qquad
+ 3x^2=\av(t_i-q)^2,\qquad x\ge0 .
+\]
+Thus $q$ is the smallest eigenvalue of $\bar\rho$, and $x\le q$ since
+$\av t_i^2\le(\sum_i t_i)^2/4=4q^2$.
+
+For each question put $M_j=\av f_j(i)\rho_i$ and $\beta_j=\norm{M_j}_1$.
+Optimizing each binary observable over Hermitian contractions gives
+$p\le 1/2+\sum_j\beta_j/6$. In $M_j$ each sign contributes a positive
+sum of rank at most two, so there are at most two strictly positive and
+two strictly negative eigenvalues. We may therefore extend the sign of
+$M_j$ on its kernel to a Hermitian reflection $U_j$ with two eigenvalues
+of each sign. We have $\tr(U_jM_j)=\beta_j$. Suppressing $j$, write
+\[
+ M=\begin{pmatrix} A&X\\ X^\dagger&-\tr A\end{pmatrix},
+ \qquad U=\begin{pmatrix} F&K\\ K^\dagger&g\end{pmatrix},
+ \qquad Y^\circ=Y-\tfrac13(\tr Y)\Pi
+\]
+where $Y$ acts on the range of $\Pi$. The lower entry of $M$ uses
+$\tr M=0$. By $\tr U=0$ and $U^2=I$,
+\[
+ \tr F=-g,\qquad \norm K_{\FF}^2=1-g^2,\qquad
+ \norm{F^\circ}_{\FF}^2=3-\norm K_{\FF}^2-g^2/3=2+2g^2/3 .
+\]
+Here $\norm{\cdot}_{\FF}$ is the Frobenius norm. Separating the two
+scalar contributions gives
+\begin{equation}\label{eq:rd-trace}
+ \beta=-\tfrac43g\,\tr A+\tr(F^\circ A^\circ)
+             +2\Rea\tr(K^\dagger X).
+\end{equation}
+
+For any list of four matrices $Z_i$, Parseval's identity for the
+orthonormal functions $1,f_1,f_2,f_3$ gives
+\[
+ \sum_j\norm{\av f_j(i)Z_i}_{\FF}^2
+   =\av\norm{Z_i}_{\FF}^2-\norm{\av Z_i}_{\FF}^2 .
+\]
+The projected pure state $\Pi\rho_i\Pi$ has at most one nonzero
+eigenvalue, $1-t_i$. Its traceless part has squared norm
+$2(1-t_i)^2/3$, and $\norm{\Pi\rho_i Q}_{\FF}^2=t_i(1-t_i)$.
+Since $\Pi\bar\rho Q=0$, writing $E=\Pi\bar\rho\Pi-(1-q)\Pi/3$ yields
+\begin{align}
+ \sum_j|\tr A_j|^2 &=3x^2,\nonumber\\
+ \mathcal A:=\sum_j\norm{A_j^\circ}_{\FF}^2
+   &=\tfrac23(1-q)^2+2x^2-\norm E_{\FF}^2,\label{eq:rd-parseval}\\
+ \mathcal X:=\sum_j\norm{X_j}_{\FF}^2
+   &=q(1-q)-3x^2.\nonumber
+\end{align}
+
+\subsection{A direct bound at slope \texorpdfstring{$13/8$}{13/8}}
+
+In Eq.~\eqref{eq:rd-trace} pair $(F^\circ,\sqrt{2/3}\,K)$ with
+$(A^\circ,\sqrt6\,X)$ using the real Frobenius inner product. The first
+pair has squared norm $8/3$. Hence
+\[
+ \beta_j\le \tfrac43|\tr A_j|+
+ \sqrt{\tfrac83\big(\norm{A_j^\circ}_{\FF}^2+6\norm{X_j}_{\FF}^2\big)} .
+\]
+Cauchy--Schwarz yields $\sum_j|\tr A_j|\le3x$. The radicals sum to at most $\sqrt{8(\mathcal A+6\mathcal X)}$. Omitting the term in $\norm E_{\FF}^2$ in Eq.~\eqref{eq:rd-parseval} now gives
+\[
+ p\le\tfrac12+\tfrac23x+
+       \sqrt{(4+28q-32q^2-96x^2)/27}.
+\]
+For $q\ge0.068$ the proposed line exceeds one. Below that threshold
+let $c=0.38975+13q/8$. Since $c-2x/3>0$, it suffices to prove
+\[
+ 27(c-2x/3)^2-(4+28q-32q^2-96x^2)\ge0 .
+\]
+Its derivative in $x$ is $216x-36c<0$ for $0\le x\le q<0.068$.
+At $x=q$ the expression is
+$152.796875q^2-7.8304375q+0.1014366875$,
+positive because its discriminant is $-0.681084$.
+
+\subsection{Bounds at slopes \texorpdfstring{$0.95$ and $9/8$}{0.95 and 9/8}}
+
+We now retain $\norm E_{\FF}^2$ in Eq.~\eqref{eq:rd-parseval}.
+At $q=0$ the exact qutrit bound $p\le7/8$ suffices, and for $q>0.11$
+both proposed lines exceed one. Suppose $0<q\le0.11$. Let $C$ have
+the four unit preparation vectors as columns, so that
+$CC^\dagger/4=\bar\rho$. In the singular value decomposition of $C/2$
+choose a unit right singular vector $z$ corresponding to the discarded
+left direction, matching the two choices also in a degenerate eigenspace.
+Then $t_i=4q|z_i|^2$ and the normalized Gram matrix is
+\[
+ G=C^\dagger C/4=qzz^\dagger+\tfrac{1-q}{3}(I-zz^\dagger)+E',
+ \qquad \norm{E'}_{\FF}=\norm E_{\FF}.
+\]
+Indeed the change from left to right singular vectors conjugates
+$\bar\rho$ into $G$ and $E$ into $E'$. Since $G_{ii}=1/4$,
+\begin{equation}\label{eq:rd-diagonal}
+ E'_{ii}=\frac{(1-4q)(t_i-q)}{12q},\qquad
+ \norm E_{\FF}^2\ge\sum_i|E'_{ii}|^2
+       =\frac{(1-4q)^2x^2}{12q^2}.
+\end{equation}
+Thus a large spread in exterior populations forces the mean inside
+the retained subspace to deviate from a scalar matrix.
+
+Set $t=\sum_jg_j^2/3$. Apply Cauchy--Schwarz over questions separately
+to the three terms in Eq.~\eqref{eq:rd-trace}. Using
+$\sum_j\norm{F_j^\circ}_{\FF}^2=6+2t$ and
+$\sum_j\norm{K_j}_{\FF}^2=3(1-t)$ gives
+\[
+ 6(p-\tfrac12)\le4\sqrt t\,x+\sqrt{(6+2t)\mathcal A}
+                         +2\sqrt{3(1-t)\mathcal X}.
+\]
+For positive $u,v$, the last two terms are at most
+$(3+t)u+\mathcal A/(2u)$ and $3(1-t)v+\mathcal X/v$, respectively,
+by $2\sqrt{ab}\le a+b$. Choose
+\[
+ u=0.31,\qquad k=33,\qquad v=(u+kq^2)/3 .
+\]
+This makes the coefficient of $t$ equal to $u-3v=-kq^2$.
+Substituting Eqs.~\eqref{eq:rd-parseval} and \eqref{eq:rd-diagonal}
+and collecting the $x^2$ terms yields
+\begin{align*}
+ 6(p-\tfrac12)&\le
+ 4u+kq^2+\frac{(1-q)^2}{3u}+\frac{q(1-q)}{v}
+       -kq^2t-Hx^2+4\sqrt t\,x,\\
+ H&=\frac{(1-4q)^2}{24u q^2}-\frac1u+\frac3v .
+\end{align*}
+The last three terms in the first line are nonpositive if $kq^2H\ge4$,
+by completing the square in $\sqrt t$. To obtain
+$p\le(1+\alpha)/2+Bq$, it then suffices to bound the first four
+terms by $3\alpha+6Bq$.
+
+For clarity, the two tests after clearing positive denominators are
+\begin{align*}
+ P_0(q)&=(u+kq^2)(1-8q-8q^2-96u/k)+216u q^2\ge0,\\
+ Q_{\alpha,B}(q)&=(u+kq^2)
+ \left[3\alpha+6Bq-4u-kq^2-\frac{(1-q)^2}{3u}\right]-3q(1-q)\ge0 .
+\end{align*}
+In the first test $P_0=24u(u+kq^2)(kq^2H-4)/k$. In the second,
+$Q_{\alpha,B}$ is the desired difference multiplied by $u+kq^2$.
+The following rational comparisons establish both tests on $[0,0.11]$.
+For a quartic $F(q)=\sum_{m=0}^4 d_m q^m$ write
+\begin{align*}
+ F(q)&=F(c)+F'(c)(q-c)+(q-c)^2 R_c(q),\\
+ R_c(q)&=d_2+d_3(q+2c)+d_4(q^2+2cq+3c^2).
+\end{align*}
+Each leading coefficient $d_4$ is negative, so the minimum of $R_c$
+is at an endpoint. Direct substitution gives the indicated strict
+bounds, with all terminating decimals interpreted as rationals.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$F$ & $c$ & $F(c)>$ & $|F'(c)|<$ & $R_c(0)>$ & $R_c(0.11)>$\\
+\midrule
+$P_0$               & $0.02$ & $0.0057$  & $0.097$ & $56$   & $23$\\
+$Q_{0.7795,\,9/8}$  & $0.03$ & $0.00087$ & $0.023$ & $7$    & $19$\\
+$Q_{0.79155,\,0.95}$ & $0.04$ & $0.00049$ & $0.059$ & $9.72$ & $14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Writing $a,b$ for the bounds on $F(c),|F'(c)|$ and $r$ for the lesser
+of the endpoint bounds, we have $F(q)>a-b|q-c|+r|q-c|^2$.
+In the three rows $4ar-b^2$ is respectively $0.514991$, $0.023831$
+and $0.0155702$, all positive. This proves both shallow bounds.
+
+\subsection{A line through the exact qutrit value}
+
+By interlacing, the compression $F_j$ of $U_j$ to three dimensions
+has eigenvalues $1,-1,\lambda_j$ with $|\lambda_j|\le1$. Its trace
+gives $\lambda_j=-g_j$. Define
+\[
+ W=\sum_j\norm{K_j}_{\FF}^2=\sum_j(1-\lambda_j^2).
+\]
+Let $\phi_i$ be the normalized pure projection of $\rho_i$ onto $\Pi$,
+choosing any pure state there if $t_i=1$. Write
+$\bar\phi=\av\phi_i$, $N_j=\av f_j(i)\phi_i$, and
+$p'=\tfrac12+\sum_j\tr(F_jN_j)/6$. We have
+$A_j=N_j-\av f_j(i)t_i\phi_i$. Thus
+$|\tr[F_j(A_j-N_j)]|\le q$ by contractivity, and the lower diagonal
+term obeys $|g_j\tr A_j|\le q$ since $\tr A_j=-\av f_j(i)t_i$.
+The two off-diagonal terms summed over questions are at most
+$2\sqrt{W\mathcal X}\le2\sqrt{Wq}$. Together these give
+\begin{equation}\label{eq:rd-compression}
+ p\le p'+q+\tfrac13\sqrt{Wq}.
+\end{equation}
+
+We next show $p'\le7/8-W/180$. In each $F_j$ replace $\lambda_j$
+by its sign with probability $|\lambda_j|$ and by zero otherwise.
+The mean observable is preserved, so $p'$ is the expected success
+of the resulting triples. Fix one triple $\widetilde F_j$ with
+success $\tilde p$, and let $k$ count its zero middle eigenvalues.
+We claim
+\begin{equation}\label{eq:rd-zero}
+ \tilde p\le\tfrac78-k/90.
+\end{equation}
+For $k=0$ this follows from the qutrit decoding theorem.
+Write $B=\bar\phi-\Pi/3$ and $Y_j=\widetilde F_j^\circ$. Parseval
+and purity give
+\[
+ \norm B_{\FF}^2+\sum_j\norm{N_j}_{\FF}^2=\tfrac23,\qquad
+ \sum_j\norm{Y_j}_{\FF}^2=8-\tfrac23 k .
+\]
+In the second equality each full reflection contributes $8/3$ and
+each observable with a zero contributes $2$. Since $\tr N_j=0$,
+the total bias equals $\sum_j\tr(Y_jN_j)$. For $k=2,3$ this gives
+\[
+ \tilde p\le\tfrac12+\tfrac16\sqrt{\tfrac23(8-2k/3)}
+       \le\tfrac78-k/90,
+\]
+where the first upper bound is $1/2+\sqrt{10}/9$ for $k=2$
+and $5/6$ for $k=3$.
+
+For $k=1$ relabel so that $j=1,2$ are the full reflections.
+Take $r=3/10$, $D_j=N_j-rY_j$ and $h=(1-2r)/3=2/15$.
+For each $j=1,2$ choose $\sigma_j=\pm1$ so that $\sigma_jY_j$
+has spectrum $(4/3,-2/3,-2/3)$. The matrix
+$\bar\phi+\sigma_jN_j$ is an equally weighted average of two pure
+states in three dimensions, so it has a unit kernel vector $w_j$.
+On that vector
+\[
+ \bra{w_j}(B+\sigma_jD_j)\ket{w_j}
+   =-\tfrac13-r\bra{w_j}\sigma_jY_j\ket{w_j}\le-h .
+\]
+A traceless Hermitian matrix with smallest eigenvalue $-a\le-h$
+has squared norm at least $a^2+a^2/2$, since the other two
+eigenvalues sum to $a$. Consequently
+\[
+ 3h^2\le\sum_{j=1}^2\norm{B+\sigma_jD_j}_{\FF}^2
+ \le 3\left(\norm B_{\FF}^2+\sum_{j=1}^3\norm{D_j}_{\FF}^2\right).
+\]
+For the upper bound the two rows $(1,\sigma_1,0),(1,0,\sigma_2)$
+acting on $(B,D_1,D_2)$ have row Gram matrix with eigenvalues $3,1$.
+Expanding the residual on the right after division by three gives
+\[
+ h^2\le\tfrac23+\tfrac{22}3r^2-12r(\tilde p-\tfrac12).
+\]
+It follows that $\tilde p\le1/2+(2/3+22r^2/3-h^2)/(12r)
+<0.863581<7/8-1/90$, proving Eq.~\eqref{eq:rd-zero}.
+
+Now $\E k=\sum_j(1-|\lambda_j|)\ge W/2$. Averaging
+Eq.~\eqref{eq:rd-zero} and substituting into
+Eq.~\eqref{eq:rd-compression} gives
+\[
+ p\le\tfrac78+q-\frac{W}{180}+\frac{\sqrt{qW}}3
+   =\tfrac78+6q-\frac{(\sqrt W-30\sqrt q)^2}{180}.
+\]
+Finally, combining the lines at $9/8$ and $6$ with weights
+$35/39$ and $4/39$ gives slope $13/8$ and intercept
+$(35\cdot0.88975+4\cdot7/8)/39<0.888238$.
+Averaging each line over the pure decompositions and the seed proves
+Lemma~\ref{lem:rank}.
+
+\subsection{Attainable comparisons and the slope at zero}
+
+For $b\ge0$ let $A_3(b)=\max_{0\le x\le1}[\Phi_3(x)-bx]$ for the
+three-outcome simulation of the exclusion measurement. Each line in
+Lemma~\ref{lem:rank} bounds $A_3$ at its own slope
+because $T_\gamma=p-\gamma L\le p$. For comparison we construct
+two families with $L=0$ in dimension at least four. In both, a selected
+triple has a common real overlap $v\in[-1/2,0]$. Choose real $a,b'$
+with $a^2+(b')^2=1$ and $ab'=v$, possible since $|2v|\le1$.
+The unit vectors
+\[
+ (0,a,b')^\top,\qquad (b',0,a)^\top,\qquad (a,b',0)^\top
+\]
+realize the triple up to an isometry because their Gram matrices agree.
+Measuring the three coordinates excludes the corresponding letters.
+Assign any extra directions to the first outcome and never output the
+fourth label. This construction also works for a linearly dependent
+triple by extending the isometry on its span.
+
+\paragraph{Four equal overlaps.}
+Take $0\le q\le1/4$, put $r=(1-q)/3$, and give all four letters
+pairwise overlap $q-r$. Their unit-diagonal Gram matrix has eigenvalue
+$4q$ on the constant direction and $4r$ on its complement, so the mean
+state has spectrum $(q,r,r,r)$. For each question the diagonal sign
+matrix exchanges the unit constant vector and an orthogonal vector.
+It has eigenvalues $\pm1$ on the remaining two directions since it
+has zero trace. Realizing the columns by the positive square root
+of the Gram matrix gives signed-mean eigenvalues
+$\pm\sqrt{qr},\pm r$. Optimal binary decoding therefore yields
+\begin{equation}\label{eq:rd-equal}
+ p=\tfrac12+r+\sqrt{qr}.
+\end{equation}
+
+\paragraph{One orthogonal letter.}
+Take $0\le q\le1/4$ and let one letter be orthogonal to three others
+with mutual overlap $u=2q-1/2$. The triple Gram matrix has eigenvalues
+$1+2u,1-u,1-u$, so the mean spectrum is
+$(1/4,q,(1-u)/4,(1-u)/4)$. In each question choose the overall sign
+to pair the isolated letter with a positive letter. The isolated
+eigenvalue of $4M_j$ is $1$, and the difference of the two negative
+letters is an eigenvector with eigenvalue $-(1-u)$. The remaining
+eigenvalues have sum $-u$ by tracelessness. The determinant of $4M_j$
+equals the determinant of the Gram matrix since the two negative signs
+cancel. Dividing by $-(1-u)$ gives product $-(1-u)(1+2u)$ for the
+remaining pair. Their absolute values therefore sum to
+$\sqrt{4+4u-7u^2}$, yielding
+\begin{equation}\label{eq:rd-isolated}
+ p=\tfrac34+\tfrac18\big[-u+\sqrt{4+4u-7u^2}\big].
+\end{equation}
+The exterior cost of a best rank-three projector in either family is
+$q$. Evaluating $p-bq$ gives the following comparisons, with lower
+values rounded down and upper bounds rounded up where needed.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Slope $b$ & Construction & $q$ & Lower bound on $A_3(b)$ & Upper bound\\
+\midrule
+$0.95$ & Eq.~\eqref{eq:rd-equal}    & $0.044$    & $0.89527837$ & $0.895775$\\
+$9/8$  & Eq.~\eqref{eq:rd-isolated} & $0.028735$ & $0.88884558$ & $0.889750$\\
+$13/8$ & Eq.~\eqref{eq:rd-isolated} & $0.011811$ & $0.87926584$ & $0.888238$\\
+$6$    & Eq.~\eqref{eq:rd-isolated} & $0$        & $0.87500000$ & $0.875000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the intercept $0.88975$ fails at slope $0.95$.
+Equation~\eqref{eq:rd-isolated} has $p(0)=7/8$ and $p'(0+)=5/2$.
+Thus any line through $7/8$ valid for all such strategies needs slope
+at least $5/2$. Slope $6$ suffices, and the least possible slope
+remains undetermined.

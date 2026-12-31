@@ -1,0 +1,58 @@
+\section{A binary ceiling and its use in the two-rank reduction}\label{sec:binary}
+The companion manuscript studies the mean population outside a plane. The binary objective there does not include exclusion. Its ceiling at budget $0\le x\le1/2$ is
+\[
+ \mathcal R(x)=\tfrac12+\tfrac12\sqrt{[1+8x(1-x)]/3}.
+\]
+We prove the upper bound needed here. In contrast, $R(z)$ in the article is a latitude function. In particular $\mathcal R(0)=1/2+\sqrt3/6$ and $R(0)=1/2+\sqrt5/8$.
+
+\subsection{The trace-norm estimate}
+Let $\rho_i=\proj{\psi_i}$, with the four columns $\psi_i$ padded or compressed to four dimensions. Work first with a pure tuple, choosing the leading two eigenvectors of the mean state as $P$. Let $Q=I-P$, $s=1-q$, $t_i=\tr(Q\rho_i)$, $V=\E_i(t_i-q)^2$. Write the two spectral pairs of the mean state as $(s\pm a)/2$ and $(q\pm b)/2$. Assume $q>0$ for now. All matrix norms below are Frobenius norms unless marked otherwise.
+
+Write $M_j$ in $2+2$ blocks $A,X,X^\dagger,D$ and the signing reflection in blocks $F,K,K^\dagger,H$, suppressing $j$. The reflection has two positive and two negative eigenvalues by the kernel extension in Appendix~\ref{sec:rankdetails}. The diagonal blocks $F,H$ have opposite traces and equal Frobenius norms because $U^2=I$. Thus the traceless parts have equal norms. Since $\tr A=-\tr D$ and $\|F^\circ\|^2+(\tr F)^2/2+\|K\|^2=2$, Cauchy--Schwarz gives
+\[
+ \beta_j^2\le 2\big[\|A^\circ\|^2/s+\|D^\circ\|^2/q+2(\tr A)^2+4\|X\|^2\big].
+\]
+Indeed the traceless term before squaring is bounded by $\|F^\circ\|(\|A^\circ\|+\|D^\circ\|)$. For clarity, the three contributions to the trace pairing are bounded by
+\[
+ \|F^\circ\|(\|A^\circ\|+\|D^\circ\|),\qquad
+ |\tr F|\,|\tr A|,\qquad 2\|K\|\,\|X\|.
+\]
+Use $(u+v)^2\le u^2/s+v^2/q$ for the first and the displayed normalization of $F,K$ for the three together. Parseval gives the sums of the two squared traceless norms as $(s^2+V-a^2)/2$ and $(q^2+V-b^2)/2$. The remaining squared quantities $(\tr A)^2,\|X\|^2$ sum respectively to $V,sq-V$. Therefore
+\[
+ \sum_j\beta_j^2\le 1+8sq+\frac{(s-q)^2V-qa^2-sb^2}{sq}.
+\]
+\subsection{Controlling the remainder}
+Let $U$ have columns $\psi_i/2$. Use its singular value decomposition to choose a common ordering in the two spectra of $U^\dagger U$ and $UU^\dagger=\bar\rho$. In the right singular basis let $R_i$ be the $i$th diagonal entry, in the original label coordinates, of the projector onto the last two right singular vectors. Then $t_i/4$ is the sum of the last two eigenvalues weighted by the squared moduli of the corresponding entries at $i$. This construction also handles a tied eigenvalue. The extremal eigenvalues in each pair give
+\[
+ 2(q-b)R_i\le t_i\le2(q+b)R_i,\qquad
+ 2(s-a)(1-R_i)\le1-t_i\le2(s+a)(1-R_i).
+\]
+Multiply the upper bounds by $s+a,q+b$ respectively, and the lower bounds by $s-a,q-b$. Adding eliminates $R_i$. With $d_0=s-q$, $x_i=t_i-q$, the slacks are
+\[
+ z_i^\pm=qa+sb\ \pm2ab\ \mp[d_0\pm(a-b)]x_i\ge0 .
+\]
+Multiplying and averaging, using $\E_i x_i=0$ and $(qa+sb)^2=qa^2+sb^2-sq(a-b)^2$, gives
+\[
+ qa^2+sb^2-d_0^2 V=\E_i(z_i^+z_i^-)+4a^2b^2+(a-b)^2\E_i t_i(1-t_i)\ge0 .
+\]
+At $q=0$ use the qubit Parseval identity. In both cases $\sum_j\beta_j^2\le1+8q(1-q)$. Cauchy--Schwarz over the three questions yields $p\le\mathcal R(q)$. The best plane costs at most the supplied plane's cost. Jensen's inequality applies because $\mathcal R$ is increasing and concave on $[0,1/2]$.
+
+
+The slack $z_i^+$ equals $2(s+a)(q+b)-(s+a)t_i-(q+b)(1-t_i)$. For $z_i^-$ reverse the sign and replace $a,b$ by $-a,-b$. The product argument allows arbitrary variation in the four letter costs.
+
+\subsection{Interpreting the companion result}
+With the same shared randomness and mean budget, the penalized three-outcome optimum of the companion study is $\Phi_2(x)$ for ambient dimension at least four. At $x=0.000784$, its binary ceiling is approximately $0.78958$. At equality in that binary ceiling the companion expression for the minimum three-outcome loss is
+\[
+ L_3(x)=\tfrac13[\sqrt{2(1-x)}-1-\sqrt{2x}]_+^2\simeq0.04664 .
+\]
+The equality restriction is essential. A strategy maximizing $p-\gamma L$ can give up binary success to reduce its loss. Consequently $\mathcal R(x)-\gamma L_3(x)$ is the value at a particular choice of the binary objective. It need not be an upper bound on $\Phi_2(x)$. Neither the equality characterization nor the loss formula from the companion paper is used in the proof here.
+
+\subsection{One tuple for all positive penalties}
+For the zero-loss tuple in Eq.~\eqref{eq:witness}, the triple has frame operator $D_1=\diag(A,B,U,0)$. In the basis used there $\rho_0$ has support on coordinates two and four. This makes $D_1+\rho_0$ diagonal outside a $2\times2$ block with determinant $B(1-c^2)$. For $W_j=2\rho_j+\rho_0-D_1$ put $s_2=A^2+B^2+U^2$. Then
+\[
+ \tr(\rho_jD_1)=s_2/3,\quad
+ \tr(\rho_0D_1)=Bc^2,\quad \tr(\rho_j\rho_0)=Bc^2/3.
+\]
+Expansion gives $\tr W_j^2=5-s_2/3-2Bc^2/3$. Writing $W_j$ as the four columns times their signs times the adjoint gives determinant $ABU(1-c^2)$, the squared volume of the columns. Sylvester's law of inertia gives two eigenvalues of each sign. If the sum of the two positive ones is $s_+$, the trace norm of $M_j$ is $s_+/2$. Thus $p\ge p_*$ with the radical stated in Sec.~\ref{sec:app}.
+
+For the secant check use $\mathcal R'(x)=2(1-2x)/\sqrt{3[1+8x(1-x)]}$. At $x=0.021$ this exceeds $0.95$. The difference $p_*-0.95e_*-[\mathcal R(0.021)-0.95(0.021)]$ exceeds $8.7\times10^{-6}$. The comparison uses the radical, before any display rounding. The supporting-line argument makes no assertion about the largest possible endpoint.

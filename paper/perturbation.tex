@@ -1,0 +1,59 @@
+\section{Perturbation bounds for the normalized projections}\label{sec:perturb}
+In the notation of Appendix~\ref{app:plane}, the planar tuple has squared biases $k_j=\beta_j^2$, $S=\sum_j k_j$, $S_z=1-(1-3z)^2/16$. Denote the dispersion over three questions by $V(u)=\sum_j(u_j-\bar u)^2$ in this section. The strengthened latitude inequality in Lemma~\ref{lem:lat} is $S\le S_z+3V(k)/8$. Retaining that dispersion is what allows the smaller coefficient below.
+
+\subsection{Perturbing the squared biases}
+Use $P$ of rank two, $Q=I-P$, $t_i=\tr Q\rho_i$, $q=\E_i t_i$. For normalized projected projectors $\phi_i$ put $B_j=\E_i f_j(i)\phi_i$, $D_j=\E_i f_j(i)t_i\phi_i$, $A_j=B_j-D_j=PM_jP$ and $x_j=\|PM_jQ\|_{\FF}^2$. Use Frobenius norms except where marked. Write $\beta'_j$ for the original trace norms. The lower diagonal block of $M_j$ has trace norm at most $q$. The top blocks $F,K$ of a signing contraction satisfy $\|F\|^2+\|K\|^2\le2$. Consequently $\beta'_j\le q+\|F\|\|A_j\|+2\|K\|\sqrt{x_j}$. Cauchy--Schwarz gives $\beta'_j\le q+\sqrt{U_j}$ with $U_j=2\|A_j\|^2+8x_j$. Write $\mathbf s=\E_i\mathbf s_i$, $r_b=|\mathbf s|=\sqrt{1-S}$ and $\mathbf v=\E_i t_i\mathbf s_i$. Thus $2\|B_j\|^2=k_j$. By Parseval, $\sum x_j\le\E_i t_i(1-t_i)$ and
+\[
+ Z=\sum U_j\le1+6q-6\E_i t_i^2-q^2-|\mathbf s-\mathbf v|^2
+ \le S+(6+2r_b)q-7q^2 .
+\]
+Here $2\|\E_i(1-t_i)\phi_i\|^2=(1-q)^2+|\mathbf s-\mathbf v|^2$. Indeed,
+\[
+ 2\sum_j\|A_j\|^2=2\E_i(1-t_i)^2-(1-q)^2-|\mathbf s-\mathbf v|^2,
+ \qquad \|\mathbf v\|\le q .
+\]
+In particular, by the first bound, $Z\le1+6q$.
+
+Suppose $q\le.005$. If $r_b\ge1/4$, monotonicity in $r_b$ gives $Z\le15/16+6.5q$. Otherwise let $U_P,U_Q$ have columns $P\psi_i/2,Q\psi_i/2$. Then $PM_jQ=U_P\diag(f_j)U_Q^\dagger$. Since $U_PU_P^\dagger=\E_i(1-t_i)\phi_i\preceq\E_i\phi_i$, the squared operator norm of $U_P$ is at most $(1+r_b)/2\le5/8$. The squared Frobenius norm of $U_Q$ is $q$. Thus $0\le x_j\le5q/8$ and $V(x)\le(2/3)(5q/8)^2$ by checking the corners of the cube. Expanding $U_j-k_j$ and using $\|D_j\|_1\le q$, $\|B_j\|_\infty=\beta_j/2$ gives
+\[
+ \sqrt{V(U-k)}\le(2\sqrt S+2\sqrt3 q+5\sqrt{2/3})q<\sqrt{38}\,q\quad(q>0).
+\]
+In detail, the three contributions to $U_j-k_j$ are $-4\tr(B_jD_j)$, $2\|D_j\|^2$, and $8x_j$. The first has absolute value at most $2\beta_jq$, the second at most $2q^2$. Taking the Euclidean norm after subtracting the mean can only decrease it. For $Z>0$ pair differences give $V(\sqrt U)\ge V(U)/(2Z)$. Indeed $(\sqrt{U_j}+\sqrt{U_l})^2\le2Z$ for distinct indices. Put $a_0=\sqrt{V(U)}$. Completing the square gives
+\[
+ \tfrac38 V(k)-V(\sqrt U)\le\tfrac38(a_0+\sqrt{38}\,q)^2-a_0^2/(2Z)
+ \le 57q^2/(4-3Z).
+\]
+Here the maximum of the quadratic in $a_0$ is attained at $3Z\sqrt{38}\,q/(4-3Z)$. Since $Z\le1.03$, $6.5+(57/0.91-7)0.005<6.79$. For $r_b<1/4$, add the last dispersion estimate to $Z\le S_z+3V(k)/8+6.5q-7q^2$ and subtract $3V(k)/8$. For $r_b\ge1/4$ use $S_z\ge15/16$ directly. In both cases $3(\overline{\sqrt U})^2=Z-V(\sqrt U)\le S_z+6.79q$. Zero costs and $Z=0$ follow directly. Thus, for $q\le0.005$,
+\[
+ p\le\tfrac12+\tfrac q2+\tfrac12\sqrt{(S_z+6.79q)/3}
+ \le R(z)+\left(\tfrac12+\frac{6.79}{4\sqrt{3S_z}}\right)q\le R(z)+1.52q,
+\]
+using $S_z\ge15/16$. For every tuple, dropping the dispersion and using $Z\le1+6q$ gives
+\[
+ p\le\tfrac12+\tfrac q2+\tfrac12\sqrt{(1+6q)/3}
+ \le\tfrac12+\sqrt3/6+(1/2+\sqrt3/2)q=F(q).
+\]
+
+
+\subsection{A smaller correction to the exclusion loss}
+For $q\le.005$, use the coordinates from Appendix~\ref{app:plane}. The three selected projected unit vectors are $a_0\ket0+b_0e^{i\varphi_i}\ket1$. Capping their latitude at $1/3$ gives $a\le a_0$, $b\ge b_0$, $a-b=u$, $b\ge1/\sqrt3$. Put $p_i=\bra0 E_i\ket0$, $c_i=|\bra0 E_i\ket1|$, $C=\sum c_i\le1$. Completeness and positivity give $\sum p_i=1$, $\|QE_i\ket0\|^2\le p_i-p_i^2-c_i^2$ and $\sum_i\|QE_i\ket0\|^2\le(2-C^2)/3$.
+
+To see the last inequality, use $\langle0|E_i^2|0\rangle\le p_i$ and subtract the two in-plane components. Then $\sum p_i^2\ge1/3$, $\sum c_i^2\ge C^2/3$, and $C\le1$ follows from $c_i^2\le p_i\langle1|E_i|1\rangle$.
+
+Divide each selected state vector by $\sqrt{1-t_i}$. Its projected part now has norm one. The sum of squared exterior norms is at most $4q/(1-4q)$. The sum of match probabilities on the rescaled vectors is at most $L/(1-4q)$. Taking the direct-sum inner product with the unit vector whose blocks are $\sqrt{E_i}\ket0$ gives
+\[
+ \sqrt{L/(1-4q)}\ge a-bC-2\sqrt{q/[3(1-4q)]}\sqrt{2-C^2}.
+\]
+In this inner product the two projected coordinates contribute at least $a\sum_i p_i-b\sum_i c_i$. Cauchy--Schwarz bounds the exterior contribution by the square root of the product of the two squared-norm sums. The right side decreases on $[0,1]$ because $2\sqrt{q/[3(1-4q)]}\le b$. Thus
+\[
+ \sqrt L\ge u\sqrt{1-4q}-2\sqrt{q/3}\ge u-q/2-2\sqrt{q/3}.
+\]
+Here $4u/(1+\sqrt{.98})<1/2$ on the allowed latitude range.
+
+
+\subsection{Checks before mixing}
+For each proposed affine bound use the $a,b$ from Appendix~\ref{app:plane}, or larger values. At the join $q=0.005$ verify that the affine bound dominates $F$ and that its slope dominates $F'$ thereafter. In particular these conditions are met by the rounded lines
+\[
+ (a,b)=(.782914,2.954),\quad (.782435,6.028),\quad (.782595,4.057).
+\]
+The first corresponds to the continuous strip and the other two to the statistical designs. The comparison for each individual row in Table~\ref{tab:windows} uses its own line and is checked separately. For every line with $a<1$ the monitored expression $\theta+(1-\theta)a+bm$ is nondecreasing in each coefficient on $0\le\theta\le1$.

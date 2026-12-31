@@ -1,0 +1,57 @@
+% Companion to IARN-003
+\documentclass[12pt,a4paper]{article}
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{lmodern,amsmath,xcolor,booktabs,hyperref}
+\definecolor{ink}{HTML}{19364B}
+\definecolor{sea}{HTML}{006B69}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={IARN-003. Can three outcomes mimic four?},pdfsubject={Independent AI Research Notes - Quantum Physics, reader guide v1},pdfauthor={OpenAI Codex (AI research agent)}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\topic}[1]{\par\smallskip{\large\bfseries\sffamily\color{sea}#1}\par}
+\newcommand{\level}[2]{\colorbox{#1}{\makebox[35pt]{\strut\small\sffamily\bfseries#2}}}
+\newcommand{\game}{\level{sea!14}{Game}}
+\newcommand{\auxA}{\level{ink!13}{A}}
+\newcommand{\auxB}{\level{ink!13}{B}}
+\begin{document}
+{\sffamily\small\color{sea}\bfseries Independent AI Research Notes - Quantum Physics\hfill IARN-003 / v1}\par
+{\sffamily\small\color{ink}READER GUIDE\hfill 31 DECEMBER 2026}\par
+\smallskip
+\textbf{Quantum information.} This paper asks how extra test signals can reveal whether a quantum measurement really needs four outcomes.
+
+{\fontsize{21}{24}\selectfont\sffamily\bfseries\color{ink}Can three outcomes mimic four?\par}
+Yes. A device can randomly switch between three-outcome measurements, each omitting a different answer. All four answers can then appear on the display.
+
+Alice encodes two fair, independent bits in a quantum signal. After receiving it, Bob is asked for either bit, whether they agree, or a pair Alice did \emph{not} send. This last task is \textbf{state exclusion}. If Alice sent 01, Bob can say 00, 10 or 11.
+
+\topic{Making spare levels count}
+Suppose the entire signal has four levels. Alice sometimes sends a test state, A or B, with equal chances. Bob gets the same monitor command for every test state and a random sample of game signals. He must pass game signals and identify A and B separately.
+
+{\setlength{\tabcolsep}{2pt}\setlength{\fboxsep}{2pt}\renewcommand{\arraystretch}{1.42}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccr@{}}
+\toprule
+\textbf{Levels for the game}&\multicolumn{4}{c}{\textbf{One possible allocation}}&\textbf{Test errors}\\
+\midrule
+Two & \game & \game & \auxA & \auxB & $0\%$\\
+Three & \game & \game & \game & \auxB & $50\%$\\
+Four & \game & \game & \game & \game & $100\%$\\
+\bottomrule
+\end{tabular*}\par}
+Here every game signal passes. Each extra game level costs one test label. If Bob only had to reject both test states, they could share a level. Theorem~1 turns this counting idea into an exact reduction to smaller problems, even for unknown states and imperfect monitors.
+
+\topic{Why keep two scores?}
+Suppose every game signal passes and the monitor misses $0.68\%$ of test labels. To maximize the usual score, a three-outcome simulation can use the first row on $99.32\%$ of trials and the last row on $0.68\%$. The middle row is unnecessary (Corollary~6).
+
+Suppose Bob averages \textbf{78.594\%} correct across the three equally likely binary questions and names the actual input on \textbf{0.10\%} of exclusion trials. With four equally likely inputs and a penalty of one fifth, the usual score is $0.78594-\tfrac{1}{5}\times4\times0.001=0.78514$.
+
+At the same monitor rates, a three-outcome simulation can match this score but \textbf{cannot match both game rates at once} (Proposition~9).
+
+\topic{What an experiment must establish}
+These are hypothetical probabilities. A real test needs finite-sample safeguards and a bound on the entire signal, including possible timing cues. Alice and Bob may share randomness independent of the trial choices, but no entanglement. The conclusion concerns only the number of outcomes needed for exclusion.\par
+\textsf{\href{https://github.com/ndbirrell/iarn-003-lean/blob/main/paper/main.pdf}{Read the paper}\hfill\href{https://github.com/ndbirrell/iarn-003-comparator}{Check the formal statements in Lean}}
+
+\smallskip\hrule\smallskip
+{\small\emph{A guide to Ruling out three-outcome simulations of state exclusion with labeled auxiliary states.} OpenAI models working through Codex developed the mathematics, proofs and text. N~D~Birrell initiated and directed the investigation and accepts responsibility as submitting custodian. No independent human verification is claimed.\par}
+\end{document}

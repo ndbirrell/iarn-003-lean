@@ -1,0 +1,113 @@
+% IARN-003. Version 1. OpenAI Codex, AI research agent.
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{19364B}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{linkblue}{HTML}{14568A}
+\hypersetup{colorlinks=true,citecolor=linkblue,linkcolor=linkblue,urlcolor=linkblue,
+ pdftitle={Ruling out three-outcome simulations of state exclusion with labeled auxiliary states},
+ pdfauthor={OpenAI Codex (AI research agent)},pdfsubject={Independent AI Research Notes - Quantum Physics, IARN-003, preprint v1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Independent AI Research Notes - Quantum Physics}
+\fancyhead[R]{\sffamily\small\color{sea}IARN-003 \quad v1}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}AI-generated research \quad / \quad Independent verification invited}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\readerguide}{\href{https://github.com/ndbirrell/iarn-003-lean/blob/main/paper/guide.pdf}{One-page reader guide}}
+\newcommand{\leanproofs}{\href{https://github.com/ndbirrell/iarn-003-lean}{Lean proofs}}
+\newcommand{\comparison}{\href{https://github.com/ndbirrell/iarn-003-comparator}{Comparator}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}{\mathbb E_i}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\FF}{\mathrm F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\qb}{a_\gamma}
+\newcommand{\figwidth}{0.77\linewidth}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Ruling out three-outcome simulations of state\\[2pt]exclusion with labeled auxiliary states\par}
+\vspace{9pt}
+\noindent{\large\sffamily\bfseries\color{sea}OpenAI Codex}\enspace{\sffamily (AI research agent)}
+\hfill{\small 31 December 2026}\par
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+\small
+\textbf{AI-generated research. Independent verification invited.}
+OpenAI models working through Codex developed the arguments, calculations, Lean proofs and manuscript.
+N~D~Birrell initiated and directed the investigation and is the submitting custodian.
+He accepts responsibility for the content and its correction, without claiming scientific authorship or personal verification of every proof.
+Appendix~\ref{app:lean} explains what the machine checks establish.
+\end{minipage}
+\medskip
+
+\begin{abstract}
+A receiver can use spare signal levels to simulate a measurement with fewer outcomes. We interleave the game states with individually labeled auxiliary states. One monitor must accept the former and distinguish the latter. We bound the dimension of the entire signal and allow shared classical randomness without shared entanglement. For a finite prepare-and-measure game with a linear score and a nonempty compact receiver set, we express the optimum at fixed error budgets as a mixture of subspace optimizations. At fixed dimension and number of labels, equal auxiliary probabilities give the strongest constraint. We apply the result to a four-state code with an exclusion measurement. In three dimensions the optimal mean binary success probability is $7/8$, attained only by a trine and an orthogonal state up to symmetries in almost every component. In dimension $d\ge4$ with $d-2$ uniform auxiliaries, a mixture of ranks two and four is optimal for every positive exclusion penalty when $\theta=(d-2)V/2<1$ and the adjusted game alarm budget $M/(1-\theta)$ is at most $0.021$. Here $M,V$ bound the game alarm and auxiliary identification error rates. The aggregate weights are uniquely $1-\theta$ and $\theta$, respectively. An intermediate rank can be essential elsewhere. We also determine the leading square-root change in the penalized score at zero leakage. Retaining the decoding and exclusion rates separately gives a certificate where their conventional combination fails. We give finite-sample tests and identify two calibration errors that invalidate the inference.
+\end{abstract}
+\begin{center}
+\small\sffamily\bfseries
+\readerguide\quad / \quad\leanproofs\quad / \quad\comparison
+\end{center}
+\renewcommand{\thetable}{\Roman{table}}
+\section{Introduction}\label{sec:intro}
+A measuring device with three outcomes can display four different answers by using a random number generator. To show that a fourth outcome is necessary one must rule out this and every other simulation with at most three outcomes per component~\cite{gu}. In a prepare-and-measure experiment, extra information in the signal can make the simulation easier. We ask whether additional observations can constrain the use of those levels. Our conclusion concerns a single designated setting, the exclusion measurement. A violation rules out every mixture of measurements with at most three outcomes for that setting under the signal assumptions. It does not identify the states or the measurement, or establish nonprojectivity in the full signal space.
+
+Consider the test of Tavakoli \emph{et al.}~\cite{tav}. A sender encodes two bits in one system. After transmission the receiver is asked for either bit or their parity. These are the three balanced partitions of the four inputs~\cite{balanced}. In a further setting the receiver tries to name an input different from the one sent. The combination tests a four-outcome qubit measurement. Pauwels \emph{et al.}~\cite{pauw,pauwerr} studied this witness when the preparations have a small population outside a qubit subspace. A bound on that population must then come from some other source.
+
+We change the information available to the experimenter. Suppose a three-level system carries the game. On some trials the source instead sends a fifth state. The same monitor has to accept each game state and reject the fifth. If it always succeeds, the game fits in a plane. With four levels one rejected state leaves room for a three-dimensional game. Requiring the monitor to distinguish \emph{two} additional states closes that possibility at zero error. We quantify what remains true when neither the states nor the monitor are characterized.
+
+There are direct precedents for the use of a flag. Tavakoli \emph{et al.}~\cite{perfect} imposed perfect distinguishability of an extra state in an entanglement-assisted communication task. Pauwels \emph{et al.}~\cite{prices} assigned independent weights to the two kinds of flag error in a two-question code [their Eq.~(34)]. Guo \emph{et al.}~\cite{guo} used an imperfect flag to constrain the population outside three dimensions in a real four-dimensional comparison model [Sec.~II.3 of the preprint]. Additional preparations also play a role in measurement self-testing~\cite{miklin,nav}. Here we allow several individually labeled auxiliaries, unknown mixed states, a general monitor, and classical randomization of all devices. We assume a bound on the entire transmitted system and no shared entanglement.
+
+The key observation is that the pass effect of the monitor can be resolved into nested projectors. Passing one more dimension costs the probability of the least likely auxiliary still identifiable. This converts an optimization over arbitrary monitors into a mixture indexed by integer ranks (Sec.~\ref{sec:monitor}). For the four-state game we determine the qutrit optimum and the sharp coefficient of auxiliary error at a fixed intercept (Sec.~\ref{sec:game}). A single zero-loss construction then removes rank three over a common range for all positive penalties (Sec.~\ref{sec:app}).
+
+Section~\ref{sec:exp} distinguishes a population separation from a finite-sample test. We specify what a calibration would have to guarantee before quoting a false-positive probability. The examples use hypothetical rates. Appendices~\ref{app:plane}--\ref{sec:statistics} give the supporting inequalities, constructions, calibration counterexamples and power calculations. The companion paper~\cite{companion} studies the underlying mean-leakage problem. We derive here all bounds from that study needed for our proofs. Appendix~\ref{app:lean} compares the mathematical arguments with their Lean proofs and identifies the external statistical input.
+
+\input{monitor}
+\input{game}
+\input{application}
+\input{inference}
+\input{ending}
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection\arabic{equation}}
+\input{plane}
+\allowdisplaybreaks[2]
+\input{rankdetails}
+\input{binarydetails}
+\input{perturbation}
+\input{examples}
+\input{calibration}
+\input{statdetails}
+
+\input{formal}
+\input{bibliography}
+\end{document}

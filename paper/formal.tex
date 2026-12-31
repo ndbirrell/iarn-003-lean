@@ -1,0 +1,205 @@
+\section{What the formal proofs establish}\label{app:lean}
+
+The proof library uses Lean~4 with Mathlib. Its starting points are finite
+matrices, real probabilities and explicitly stated assumptions about
+admissible strategies. The twelve numbered results have formal counterparts.
+This appendix gives the mathematical connections that are most important
+when comparing the two accounts. The \comparison{} repository supplies
+the specification in \href{https://github.com/ndbirrell/iarn-003-comparator/blob/main/Challenge.lean}{\texttt{Challenge.lean}}, the proof interfaces in
+\href{https://github.com/ndbirrell/iarn-003-comparator/blob/main/Solution.lean}{\texttt{Solution.lean}}, an index of declarations and a \href{https://github.com/ndbirrell/iarn-003-comparator/blob/main/FIDELITY.md}{detailed proof map}.
+Each question about an actual device remains conditional on how the
+device realizes the model.
+
+\subsection{The finite game and the shared pair of budgets}
+
+Let $I,J,A$ index game inputs, settings and answers. One can pad answer
+sets with zero effects. Write $p_i$ for the game input law, $c_{ija}$ for
+the real coefficients including any sampling factors, and $\mathcal E$
+for the nonempty compact set of allowed receiver tuples. The set of plays
+in the formal game consists of the pairs
+\[
+ \left(\sum_i p_i\rho_i,\;
+       \sum_{i,j,a} c_{ija}\Rea\tr(E_{ja}\rho_i)\right),
+ \qquad \rho_i\text{ density operators},\quad E\in\mathcal E .
+\]
+The trace in the score is real for Hermitian factors. For a physical
+game $\mathcal E$ consists of POVM tuples satisfying the stipulated
+restrictions. The compact-set argument itself needs only continuity of
+the score, compactness and nonemptiness of the receiver set. Density
+operators form a closed bounded set in finite dimension. The displayed
+image of the product is therefore compact. Every density operator is a
+possible first coordinate, by preparing it on every letter and choosing
+one admissible receiver. This last condition, called \texttt{free} in
+\texttt{Monitor.Game}, would need to be rechecked if the preparations
+were restricted. In particular it guarantees a feasible zero-cost
+strategy for every positive rank.
+
+The reduction to two coordinates loses no information for
+Theorem~\ref{th:monitor}. The alarm depends only on the first coordinate,
+the objective only on the second. Auxiliary preparations and the common
+monitor can be chosen for each component independently of the permitted
+game measurements. Thus each attainable pair can be lifted back to a
+physical game component before adding the monitor. The sets of finite
+mixtures of the resulting triples $(m,v,T)$, or pairs $(q_P,T)$ at fixed
+rank, are compact convex hulls. A measurable random strategy has its
+barycenter in the same hull, since a linear functional separating it
+from the hull would also separate its expectation from the range of
+that functional. Conversely every finite mixture is a shared seed.
+This argument justifies optimizing over finite mixtures without
+selecting a realization measurably for every possible pair.
+
+The formal calculation of Eq.~\eqref{eq:layers} is a finite lottery.
+Set $s_{d+1}=0$. Pass the first $k$ eigenvectors with probability
+$s_k-s_{k+1}$ for $1\le k\le d$, and use the zero projector with
+probability $1-s_1$. Eigenvector $i$ passes with probability $s_i$.
+Enlarge ranks below $r$ to the leading $r$ dimensions. This can only
+improve the alarm cost and leaves the auxiliary sacrifice zero on
+those terms. In the enlarged lottery auxiliary $j$ is sacrificed
+precisely on ranks at least $r+j$, with probability $s_{r+j}$.
+Consequently a \emph{single} lottery gives both inequalities in
+Eq.~\eqref{eq:budgets}. These are the component and game levels of the
+comparison, \texttt{jointReduction} and \texttt{finiteEnvelope}.
+In the library the index $t=0,\ldots,D$ denotes rank $r+t$.
+When grouping mixtures by this rank one may set $x_k=0$ at zero weight.
+The converse uses the same weights to mix the optimal rank strategies.
+Thus one obtains a maximum in both descriptions, including when a
+budget vanishes.
+
+\subsection{The game, equality and rank weights}
+
+A three-outcome measurement with stochastic labeling can be written as a
+mixture of deterministic labelings. If $p(i\mid a)$ is the labeling
+rule, draw the full map $f$ with probability $\prod_a p(f(a)\mid a)$.
+Each map omits at least one label, and summing over all the other entries
+recovers the required marginal for outcome $a$. The game state, binary
+measurements, monitor and both monitor costs can stay fixed. In reverse,
+delete a zero effect from a four-label tuple. The finite union over the
+omitted label of the corresponding closed POVM sets is compact.
+This explains both the receiver set in the game and the role of the
+componentwise outcome bound. The exclusion loss $L$ in the score is
+\emph{four times} the uniform match probability.
+
+In Theorem~\ref{th:three} the optimum is first bounded for one component.
+Averaged equality means the nonnegative deficit has zero integral, so
+almost every component attains the bound. For such a component, orient
+the question signs to put the orthogonal letter on the positive side.
+The positive eigenspace of the signed matrix then consists of the
+orthogonal ray and its paired trine ray. To see uniqueness, in the
+eigenbasis a maximizing positive effect $E\le I$ has diagonal entries
+one on positive eigenvalues and zero on negative eigenvalues. Positivity
+of $I-E$ or of $E$ forces the corresponding off-diagonal entries to
+vanish. There is no zero eigenvalue in this case. The formal
+\texttt{StandardStrategy} specifies the states and both effects for
+each oriented question. Uniqueness is for \emph{fixed labeled states}.
+The exceptional letter and unitary may vary with the seed, and the
+exclusion measurement need not be unique.
+
+For Theorem~\ref{th:local}, \texttt{Supports} requires a supporting line
+valid on the whole interval $[0,1]$. At positive adjusted budget the
+strict rank-three price bound and the strict comparisons at ranks above
+four leave only ranks two and four. At zero adjusted budget one uses the
+zero-alarm argument directly, avoiding any finite supporting slope at the
+origin. Since the price of auxiliary error is positive, the constraint
+binds and $2w_4/D=V$. The predicate \texttt{Weights24} fixes the
+aggregate weights in the rank optimization. Splitting one component
+into several, changing its realizing states, or conjugating all its
+operators can leave those weights unchanged. The conclusion gives no
+uniqueness assertion for the physical apparatus.
+
+\subsection{Bounds and the domain of the optimization}
+
+The four-dimensional reduction in Appendix~\ref{sec:binary} can also
+be used for the full penalized plane problem when $d\ge4$. Refine each
+mixed tuple into a finite mixture of pure tuples, keeping the effects and
+the original plane fixed. For each refined tuple take a leading plane
+of its mean state, so that its cost can only decrease. The four vectors
+span at most four dimensions. Compress all measurements to that span,
+then embed it into four dimensions, padding the POVMs on the unused
+space with a permitted answer. One can include a leading plane even
+when the support has rank one. Rotate each plane to a common plane and
+rotate all states and effects with it. The binary success and exclusion
+loss are unchanged, and an omitted label remains omitted. Conversely,
+a four-dimensional strategy embeds into every larger space. This
+justifies the comparison with Ref.~\cite{companion} under a mean
+budget. The argument uses the freedom of the four-state game and may fail
+for more restrictive receiver sets.
+
+For Proposition~\ref{prop:sqrt}, the formal proof retains a two-sided
+error estimate for $0\le x\le1/200$. Writing
+$B_\gamma(x)=a_\gamma+4\gamma u_\gamma\sqrt{x/3}$, one has
+\begin{align*}
+ -(\tfrac12+8\gamma)x
+ &\le \Phi_2(x)-B_\gamma(x)\\
+ &\le (1.52+\gamma u_\gamma+200|1-a_\gamma|)x .
+\end{align*}
+For the upper bound add the last term of the coefficient to cover
+components above cost $1/200$ before applying Jensen's inequality.
+For the lower bound expand the square in the construction of
+Appendix~\ref{app:plane} and use $1-\sqrt{1-4x/3}\le4x/3$,
+$u_\gamma\le1$ and $\sqrt{x/3}\le1$. The excess loss above
+$u_\gamma^2-4u_\gamma\sqrt{x/3}$ is then at most $8x$.
+These bounds require no dependence on ambient dimension.
+
+The example following Proposition~\ref{prop:separation} is checked
+directly in \texttt{AuxSpec.Nine.guideExample}. It combines attainability
+of the conventional score with a lower bound on the match probability.
+The numerical claims in Table~\ref{tab:windows} concern sufficient
+thresholds. Proofs for the constructive columns use the cyclic family
+and enclose its positive eigenvalue and the relevant square roots
+by rational brackets. For the exclusion column the global plane lines
+bound all admissible competitors with the same budgets. The tests
+do not determine a sharp boundary between the two columns. The
+hypothetical probabilities and the exact decimal design inputs must
+be distinguished from finite-sample estimates.
+
+\subsection{From physical assumptions to conditional probability}
+
+In Proposition~\ref{prop:robust} the compression to the range of $R$
+can leave subnormalized states. In applying the auxiliary bound,
+if a compressed state $\tau$ has trace less than one, replace it by
+$\tau+(1-\tr\tau)\proj{v}$ for a unit vector in that range. Its
+identification probability can only increase, because the corresponding
+effect is positive. Thus the original compressed error still upper
+bounds the sacrificed mass. The game calculation retains the actual
+compressed trace. Both costs refer to the same lifted projectors.
+At $d=3$ the estimate in the larger signal space uses the line of
+slope six from Lemma~\ref{lem:rank}. The exact qutrit ceiling alone
+would ignore population outside $R$.
+
+In sequential use each average and each allowance must refer to the
+same prior history. In the language of Appendix~\ref{sec:statistics}
+the sampling assumptions entail
+\begin{align*}
+ \E[\mathbf 1_{\{J_t=j\}}\mid\mathcal F_{t-1}]&=\lambda_j,\\
+ \E[\mathbf 1_{\{J_t=j\}}X_t\mid\mathcal F_{t-1}]
+   &=\lambda_j\mu_{tj},
+\end{align*}
+where $\mu_{tj}$ is the branch mean given the past. With
+$w\cdot\mu_t\ge H$ these give the conditional factor inequality.
+Stopping the nonnegative product at $T\wedge N$ gives
+$\alpha^{-1}\Pr(T\le N)\le\E P_{T\wedge N}\le1$.
+The increasing union over $N$ includes every finite crossing. The
+mathematical argument cannot establish that the physical handoff,
+random settings, calibration or loss accounting realizes these
+assumptions.
+
+The prospective calculations make additional assumptions on the law
+of the trials. The sequential false-positive bound and the Markov
+miss bounds use no normal approximation. For the refined and
+shortened-run conclusions, the formal hypothesis
+\texttt{NormalRef} asks for a nonnegative function with the standard
+normal density as its derivative. This condition alone leaves an
+additive constant free. The second hypothesis, \texttt{BerryEstimate},
+bounds the uniform distance of the standardized log-sum distribution
+function from the \emph{same} reference. Use the usual standard normal
+distribution function for both. For each required endpoint law the
+independent identically distributed log increments have finite support
+and positive variance. Standardizing one increment gives absolute
+third moment $\E_u|z-\nu_u|^3/\sigma_u^3$. Equation~(1) and
+Corollary~1 of Ref.~\cite{shevtsova} therefore give error at most
+$0.4748\,\E_u|z-\nu_u|^3/(\sigma_u^3\sqrt N)\le\Delta_u$.
+This classical probability theorem is an external input. The
+comparison of the numerical expressions can be checked separately
+from their probability interpretation. The estimator identity for
+first-passage sampling likewise leaves the random generator and the
+reported simulation outputs outside the formal proof.

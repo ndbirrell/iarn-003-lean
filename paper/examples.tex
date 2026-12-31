@@ -1,0 +1,60 @@
+\section{Reproducing the separation intervals}\label{sec:examples}
+\subsection{A three-dimensional cyclic family}
+Use the first two coordinate directions for the pass space. The following game preparations use just one more direction. Identify the $D$ auxiliaries perfectly in the complement of the pass space, so $v=0$. With parameters $e,z$ put
+\begin{align}
+ C&=4e,\quad A=(3-C)(1+z)/2,\quad B=3-C-A,\nonumber\\
+ \psi_j&=(\sqrt A,\sqrt B\,\omega^j,\sqrt C\,\omega^{-j})^\top/\sqrt3,
+ \quad j=1,2,3,\nonumber\\
+ \psi_0&=(0,1,0)^\top,\qquad \omega=\exp(2\pi\ii/3).
+ \label{eq:cyclic}
+\end{align}
+Here $0\le e<3/4$ and $0\le z\le1/3$. The cost is $m=e$. Use the orthonormal basis $(1,-\omega^j,-\omega^{-j})^\top/\sqrt3$ for exclusion and assign any unused dimensions to one of the three labels. This gives
+\begin{equation}
+ L=(\sqrt A-\sqrt B-\sqrt C)^2/3 .
+ \label{eq:cyclicL}
+\end{equation}
+The loss identity holds also for $e=0$. Indeed $\sqrt A-\sqrt B=\sqrt{3-4e}\,u$, giving the lower construction in Proposition~\ref{prop:sqrt}. For the positive-cost table entries below $B>1$ and $C>0$. Up to a choice of sign, $4M_j$ is $2\rho_j-\diag(A,B-1,C)$, a rank-one update of a negative definite matrix on the three-dimensional span. Its trace is zero and its unique positive eigenvalue $t$ solves
+\begin{equation}
+ \frac23\left(\frac A{A+t}+\frac B{B-1+t}+\frac C{C+t}\right)=1 .
+ \label{eq:root}
+\end{equation}
+The left side decreases strictly from a value above one to zero. The trace norm of $M_j$ is $t/2$, giving $p=1/2+t/4$.
+
+
+\subsection{Constructing and testing each interval}
+At fixed $m,\theta$ put $t=1-\theta$. Use the cyclic family at $e=m/t$ with weight $t$. In the remaining fraction $\theta$ use four orthogonal game states, pass all four and sacrifice two auxiliaries. This gives exactly $m$ and $v=2\theta/D$. The resulting rates before dilution are $p_{\rm mix}=\theta+tp$ and $L_{\rm mix}=tL$. For each column of Table~\ref{tab:windows} use its own $\theta$.
+
+For column two take $z=z_{\rm score}$ in Table~\ref{tab:inputs} below. The combined score exceeds $T_0$. Keep the monitor and exclusion fixed and replace a suitable fraction of binary answers by fair guesses. For column four put
+\[
+ u=\frac{\sqrt{3L_0/t}+\sqrt{4e}}{\sqrt{3-4e}},\qquad
+ z_{\rm pair}=10^{-8}\left\lfloor10^8u\sqrt{2-u^2}\right\rfloor.
+\]
+This gives binary success above $p_0$ and loss below $L_0$. Lower binary success independently and raise loss by sometimes always naming one allowed label, which gives $L=1$. Once a target is matched, invalidating correct auxiliary identifications independently raises $v$ without changing any game quantity.
+
+For column three let $y=m/t$, $\ell=\sqrt{L_0/t}$ and $s=\ell+y/2+2\sqrt{y/3}$. With $g=J'(s)$ and $\gamma=g/(2\ell)$, the plane line from Appendix~\ref{app:plane} has $a=J(s)-gs+g^2/(4\gamma)+g\sqrt{y/3}$ and $b=1.52+g/2+g/\sqrt{3y}$. All seven evaluations satisfy $0<s<u_*$, $a<1$, $b\ge13/8$ and $a+.005b\ge F(.005)$. Since $g^2/(4\gamma)+\gamma\ell^2=g\ell$, substitution gives
+\[
+ p_{\rm upper}=\theta+t[J(s)+1.52y]<p_0 .
+\]
+The same exclusion holds for every smaller auxiliary budget by nesting. The upper and lower tests do not locate the true boundary in the intervening gap.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact latitudes for the two constructive columns of Table~\ref{tab:windows} and approximate margins before dilution. $\Delta T$ means $T_{1/5}-T_0$ for the score construction. $\Delta U=p_0-p_{\rm upper}$ uses the exclusion column, and $\Delta p=p_{\rm mix}-p_0$, $\Delta L=L_0-L_{\rm mix}$ concern the pair construction. Use the scaled margins for orientation only.}\label{tab:inputs}
+\small\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$10^6m$ & $z_{\rm score}$ & $z_{\rm pair}$ & $10^6\Delta T$ & $10^6\Delta U$ & $10^6\Delta p$ & $10^9\Delta L$\\
+\midrule
+25 & $.15361$ & $0.0978962$ & $0.986$ & $1.016$ & $1.236$ & $0.720$\\
+50 & $.15540$ & $0.10124571$ & $0.451$ & $0.582$ & $1.645$ & $0.191$\\
+100 & $.158$ & $0.1059757$ & $0.753$ & $0.269$ & $1.715$ & $0.698$\\
+200 & $.16140$ & $0.11265058$ & $1.840$ & $0.199$ & $0.729$ & $0.776$\\
+300 & $.16405$ & $0.11776132$ & $1.068$ & $1.816$ & $1.798$ & $0.209$\\
+400 & $.16625$ & $0.12206121$ & $1.655$ & $1.014$ & $0.432$ & $0.523$\\
+500 & $.16817$ & $0.125844$ & $10.218$ & $1.313$ & $1.852$ & $0.227$\\
+660 & $.17087$ & $0.13116868$ & $295.014$ & --- & $0.816$ & $0.137$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Precision and independent checks}
+The archive stores the inputs in \texttt{reference/new\_ranges.csv}. The decimal inputs are exact rationals. One implementation bisects Eq.~\eqref{eq:root}. The second uses the trace-zero cubic of the signed state sum, with its trace square and determinant, to enclose the same positive root. Square roots are bracketed by integer comparisons. It is the strict sign of each enclosed difference that is used, including the smallest loss margin of about $1.37\times10^{-10}$. Rounding the input latitudes further can invalidate a witness. The continuous band of Proposition~\ref{prop:separation} follows independently by mixing its two endpoints, without interpolation of the rounded table entries.

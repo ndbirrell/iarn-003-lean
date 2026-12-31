@@ -1,0 +1,163 @@
+\section{Where the tradeoff is exact}\label{sec:app}
+
+\subsection{Zero alarms and the onset of perfect play}
+Write $\qb=\Phi_2(0)$. In Appendix~\ref{app:plane} we show that
+\begin{align}
+ R(z)&=\frac12+\frac12\sqrt{\frac{1-(1-3z)^2/16}{3}},
+ \nonumber\\
+ \qb&=\max_{0\le z\le1/3}
+       \{R(z)-\gamma(1-\sqrt{1-z^2})\}.
+ \label{eq:qubit}
+\end{align}
+In particular $0.78367054121<a_{1/5}<0.78367054122$.
+
+\begin{corollary}\label{cor:zero}
+At $M=0$ and $d\ge4$, $\G_d(0,V)$ is the upper concave envelope of
+\begin{equation}
+ (0,\qb),\quad(\pi_1,7/8),\quad(\pi_1+\pi_2,1),
+ \label{eq:zerohull}
+\end{equation}
+extended constantly to $V=1$. The middle point is strictly necessary precisely when
+\begin{equation}
+ \frac{\pi_2}{\pi_1}>\frac{1/8}{7/8-\qb}.
+ \label{eq:rare}
+\end{equation}
+For uniform auxiliaries, with $\theta=\min(1,DV/2)$, this simplifies to
+\begin{equation}
+ \G_d(0,V)=(1-\theta)\qb+\theta .
+ \label{eq:zero}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Zero mean alarm forces zero leakage in each active term of Theorem~\ref{th:monitor}. The three ranks give exactly the points in Eq.~\eqref{eq:zerohull}. Compare the adjacent slopes. Since $\qb\ge R(0)>3/4$, equal priors omit the middle point.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\figwidth,alt={Maximum score versus auxiliary error budget at zero game alarms. Both curves start near 0.784 and end at 1. Equal priors give a straight line. With priors of one fifth and four fifths, the curve rises more steeply to 7/8 at budget 0.2, then follows a gentler line to 1.}]{priors.pdf}
+ \caption{\label{fig:priors}Exact three-outcome optimum at zero game alarms for two auxiliary letters in four dimensions, with $\gamma=1/5$. Equal frequencies give a straight line. If one letter occurs only one fifth of the time, sacrificing that letter frees a third direction for the game. The qutrit point then lies strictly above the straight line.}
+\end{figure}
+
+\begin{proposition}[Ceilings]\label{prop:ceil}
+In three dimensions, for $V<1$,
+\begin{align}
+ \G_3(M,V)&=(1-V)\Phi_2\big(\min(1,M/(1-V))\big)
+ \nonumber\\
+ &\hspace{1em}+(7/8)V .
+ \label{eq:d3}
+\end{align}
+The value is $7/8$ exactly when $4M+V\ge1$, including $V=1$. In $d\ge4$, the value is one exactly when
+\begin{equation}
+ V\ge\max\{0,(2-4M)\pi_1,\pi_1+(1-4M)\pi_2\}.
+ \label{eq:perfect}
+\end{equation}
+For uniform auxiliaries this reduces to $4M+DV\ge2$.
+\end{proposition}
+
+\begin{proof}
+In three dimensions the rank-three sector costs zero alarms and achieves the ceiling. It can replace part of any other sector until its weight reaches $V$, giving Eq.~\eqref{eq:d3}. At equality in Theorem~\ref{th:three} the mean state has eigenvalues $3/8,3/8,1/4$. Thus a rank-two sector at the ceiling costs at least $1/4$ in population, achievable by passing the trine plane. This proves the first threshold.
+
+For $d\ge4$, perfect success on the balanced questions forces every two letters to have orthogonal supports. Hence $\bar\rho\preceq I/4$. A rank-$k$ term at the ceiling costs at least $1-k/4$ in population for $k=2,3,4$. Four orthogonal letters attain all three costs. The lower convex boundary of the resulting points
+\[
+ (1/2,0),\qquad(1/4,\pi_1),\qquad(0,\pi_1+\pi_2)
+\]
+in the $(M,V)$ plane gives Eq.~\eqref{eq:perfect} by Theorem~\ref{th:monitor}.
+\end{proof}
+
+\subsection{A common range for every penalty}
+For $d\ge4$ and uniform auxiliaries take $\theta=DV/2<1$ and define
+\begin{equation}
+ y=M/(1-\theta).
+ \label{eq:y}
+\end{equation}
+This is the budget per remaining trial if a fraction $\theta$ of the trials use perfect rank-four play. It is an adjusted budget, distinct from the observed alarm rate. For $\theta\ge1$, perfect play is already possible at zero alarms.
+
+\begin{theorem}[Two-rank reduction]\label{th:local}
+For every $\gamma>0$ and $0\le y\le0.021$,
+\begin{equation}
+ \G_d(M,V)=\theta+(1-\theta)\Phi_2(y).
+ \label{eq:local}
+\end{equation}
+More generally this holds at any $0<y<1$ where $\Phi_2$ has a supporting line on $[0,1]$ of slope at least $0.95$.
+In either case every maximizer in Eq.~\eqref{eq:envelope} has
+$w_2=1-\theta$, $w_4=\theta$ and all other weights zero.
+\end{theorem}
+\begin{proof}
+The rank-two and rank-four mixture attains the right side. If the supporting line is $a+bx$, then $a=\Phi_2(y)-by<1$ and Theorem~\ref{th:price} gives the matching upper bound. At zero use Corollary~\ref{cor:zero}.
+
+To prove the slope condition we compare a penalty-independent ceiling with a single zero-loss tuple. For $0\le x\le1/2$ the binary bound (Appendix~\ref{sec:binary}) gives
+\begin{equation}
+ \Phi_2(x)\le\mathcal R(x)=\half+\half\sqrt{\frac{1+8x(1-x)}3}.
+ \label{eq:binaryceiling}
+\end{equation}
+For the tuple put $h=0.08$, $(A,B,U)=(243,147,12)/134$, $c^2=(B-h)(1-h)/B$, $c>0$, and $\omega=e^{2\pi\ii/3}$. Use the four columns
+\begin{align}
+ \psi_j&=(9\omega^j,7,2\omega^{-j},0)^\top/\sqrt{134},\quad 1\le j\le3,\nonumber\\
+ \psi_0&=(0,c,0,\sqrt{1-c^2})^\top .
+ \label{eq:witness}
+\end{align}
+The three orthonormal vectors $(\omega^j,-1,-\omega^{-j},0)^\top/\sqrt3$ exclude their corresponding letters since $9-7-2=0$. Assign the remaining space to any of those labels. The eigenvalues of $4\bar\rho$ are $A,U,h,B+1-h$. Indeed, the block on the second and fourth coordinates has trace $B+1$ and determinant $h(B+1-h)$. Hence $e_*=(U+h)/4$.
+
+For signs pairing $0$ with $j$, write $W_j=4M_j=2\rho_j+\rho_0-\diag(A,B,U,0)$. Direct evaluation gives
+\begin{align*}
+ H_*&=\tr(W_j^2)/2=\tfrac52-(A^2+B^2+U^2)/6-Bc^2/3,\\
+ D_*&=\det W_j=ABU(1-c^2).
+\end{align*}
+The two positive eigenvalues have the same sum as the two negative magnitudes. Its square is $H_*$ plus the two pair products, hence at least $H_*+2\sqrt{D_*}$. Optimal binary readout therefore gives
+\[
+ p\ge p_*=\half+\tfrac14\sqrt{H_*+2\sqrt{D_*}}>0.8318388 .
+\]
+Finally, $\mathcal R(y)-0.95y$ increases up to $0.021$ since its derivative is positive there and $\mathcal R$ is concave. Thus
+\begin{align*}
+ \Phi_2(y)-0.95y &\le\mathcal R(0.021)-0.95(0.021)\\
+ &<0.79156137<0.79157<p_*-0.95e_* .
+\end{align*}
+Since $e_*>y$, every supporting slope at positive $y$ in this range exceeds $0.95$.
+
+To see why the weights are forced, take a supporting line $a+bx$
+as above when $y>0$. In the proof of Theorem~\ref{th:price} the two
+endpoint comparisons are strict, so convexity gives
+$A_3(b)<(1+a)/2$ throughout $0.95\le b\le9/8$.
+For $b\ge9/8$ use $A_3(b)\le0.88975$ and $a>0.7795$.
+At $y=0$ all active alarm costs vanish, so take $a=\qb$ and use
+$7/8<(1+a)/2$ for rank three. In both cases $a<1$ and for $k>4$
+even perfect play falls strictly below $a+(1-a)(k-2)/2$.
+Equality thus leaves only ranks two and four. The auxiliary price
+$(1-a)D/2$ is positive, so the auxiliary budget must be exhausted.
+Hence $2w_4/D=V$, as claimed.
+\end{proof}
+
+The endpoint is sufficient. The formula eliminates a rank from the optimization but leaves the positive-cost plane value to be determined. Appendix~\ref{app:plane} shows that its right derivative at zero is infinite.
+
+\subsection{An intermediate rank can be indispensable}
+We show that Eq.~\eqref{eq:local} fails globally, even for equal priors. Let $d=4$, $M=1/5$, $V=1/2$, so $\theta=1/2$ and $y=2/5$. Send four pure states with Gram matrix
+\[
+ G=(16I-\mathbf1\mathbf1^\top)/15,\qquad
+ \mathbf1=(1,1,1,1)^\top .
+\]
+The average state has eigenvalues $4/15$ three times and $1/5$ once. Pass the leading three directions and identify one auxiliary in the complement. Send the other inside the pass space. This gives exactly $(M,V)$.
+
+The eigenvalues of $M_j$ are those of
+$G^{1/2}\diag(f_j)G^{1/2}/4$ by polar decomposition. The diagonal signs exchange the normalized constant vector and a perpendicular unit vector. On the orthogonal complement their restriction has eigenvalues $\pm1$. Hence the four eigenvalues are $\pm4/15$ and $\pm\sqrt{4/75}$. The first three letters are unitarily equivalent on their span to
+$(0,a,b)^\top,(b,0,a)^\top,(a,b,0)^\top$ with real $a^2+b^2=1$, $ab=-1/15$. Coordinate measurement excludes each perfectly. Assign the remaining direction to any one of the three labels. For every $\gamma>0$ this yields
+\begin{equation}
+ T_\gamma=\half+\frac4{15}+\sqrt{4/75}>0.9976067.
+ \label{eq:fourgram}
+\end{equation}
+
+For a mixture of ranks two and four, the auxiliary budget gives
+$w_4\le1/2$. Replacing enough rank-two trials by perfect rank-four
+trials with zero alarm raises $w_4$ to $1/2$ without increasing
+the mean alarm or decreasing the score. The remaining half then has
+conditional alarm budget $2/5$. Conversely, the equal split with an optimal
+rank-two strategy at that budget attains the restricted optimum. By Eq.~\eqref{eq:binaryceiling} it satisfies
+\begin{equation}
+ \half+\half\Phi_2(2/5)
+ \le\tfrac34+\tfrac14\sqrt{73/75}<0.996645 .
+ \label{eq:tworank}
+\end{equation}
+Thus Eq.~\eqref{eq:fourgram} beats the restricted optimum by more
+than $0.0009617$ for every $\gamma>0$. Every optimizer in
+Theorem~\ref{th:monitor} at these budgets assigns positive weight
+to rank three.
