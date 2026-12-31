@@ -1,0 +1,63 @@
+Scope	Original declaration
+Theorem 1 and Corollary 2	Birrell.Monitor.theorem1
+Theorem 1 and Corollary 2	Birrell.Monitor.theorem1_formula
+Theorem 1 and Corollary 2	Birrell.Monitor.corollary2
+Theorem 1 and Corollary 2	Birrell.Monitor.uniform_minimum
+Classical trit facet	Birrell.Trit.classical_trit
+Classical trit facet	Birrell.Trit.facet
+Theorem 3 and Lemma 4 including Appendix B	Birrell.theorem3_maximum
+Theorem 3 and Lemma 4 including Appendix B	Birrell.theorem3_equality
+Theorem 3 and Lemma 4 including Appendix B	Birrell.theorem3_unique_ae
+Theorem 3 and Lemma 4 including Appendix B	Birrell.unique_binary_effects
+Theorem 3 and Lemma 4 including Appendix B	Birrell.lemma4
+Theorem 3 and Lemma 4 including Appendix B	Birrell.lemma4_average
+Theorem 3 and Lemma 4 including Appendix B	Birrell.B7_attainment
+Theorem 3 and Lemma 4 including Appendix B	Birrell.B8_attainment
+Theorem 5 and Corollary 6 and Proposition 7	Birrell.Five.theorem5
+Theorem 5 and Corollary 6 and Proposition 7	Birrell.Five.theorem5_average
+Theorem 5 and Corollary 6 and Proposition 7	Birrell.Six.corollary6
+Theorem 5 and Corollary 6 and Proposition 7	Birrell.Six.proposition7
+Theorem 8 and uniqueness of the rank weights	Birrell.Eight.theorem8
+Theorem 8 and uniqueness of the rank weights	Birrell.Eight.strict_intercept
+Theorem 8 and uniqueness of the rank weights	Birrell.Eight.middle_strict
+Theorem 8 and uniqueness of the rank weights	Birrell.Eight.theorem8_ranks
+Theorem 8 and uniqueness of the rank weights	Birrell.Eight.full_auxiliary_budget
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.example_plane_bound
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.example_score
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.example_lower
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.example_restricted
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.restricted_maximum
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.example_gap
+Rank-three advantage at d=4 M=1/5 V=1/2	Birrell.Eight.rank_three_necessary
+Propositions 9 and 10 including operating examples	Birrell.Nine.proposition9
+Propositions 9 and 10 including operating examples	Birrell.Nine.windows
+Propositions 9 and 10 including operating examples	Birrell.Nine.table_score
+Propositions 9 and 10 including operating examples	Birrell.Ten.proposition10
+Appendix A Lemma 11 and Proposition 12	Birrell.Lat.lemma11
+Appendix A Lemma 11 and Proposition 12	Birrell.Lat.lemma11_attains
+Appendix A Lemma 11 and Proposition 12	Birrell.Lat.planar_optimum
+Appendix A Lemma 11 and Proposition 12	Birrell.Lat.proposition12
+Appendix C including fixed-dimension equivalence	Birrell.Decode.AppendixC
+Appendix C including fixed-dimension equivalence	Birrell.Decode.AppendixC_binary
+Appendix C including fixed-dimension equivalence	Birrell.Decode.AppendixC_witness
+Appendix C including fixed-dimension equivalence	Birrell.Decode.AppendixC_secant
+Appendix C including fixed-dimension equivalence	Birrell.Decode.Att.appendixC
+Appendix F calibration and trusted audit	Birrell.Cal.conditional_audit
+Appendix F calibration and trusted audit	Birrell.Cal.trusted_audit
+Appendix F calibration and trusted audit	Birrell.Cal.spectral_criterion
+Appendix F calibration and trusted audit	Birrell.Cal.switch_rejection
+Appendix F calibration and trusted audit	Birrell.Cal.coherent_failure
+Appendix G completion and sequential validity	Birrell.Stat.stochastic_completion
+Appendix G completion and sequential validity	Birrell.Stat.sample_of_draws
+Appendix G completion and sequential validity	Birrell.Stat.anytime
+Appendix G completion and sequential validity	Birrell.Stat.Protocol.validity
+Appendix G numerical certificates and Markov	Birrell.Stat.UpperRow.numbers
+Appendix G numerical certificates and Markov	Birrell.Stat.shortened_numbers
+Appendix G numerical certificates and Markov	Birrell.Stat.UpperRow.markov
+Appendix G numerical certificates and Markov	Birrell.Stat.baseline3_short_certificate
+Appendix G numerical certificates and Markov	Birrell.Stat.baseline8_short_certificate
+Appendix G refined probabilities subject to normal approximation premises	Birrell.Stat.UpperRow.endpoint
+Appendix G refined probabilities subject to normal approximation premises	Birrell.Stat.UpperRow.bounded
+Appendix G refined probabilities subject to normal approximation premises	Birrell.Stat.baseline3_short_miss
+Appendix G refined probabilities subject to normal approximation premises	Birrell.Stat.baseline8_short_miss
+Appendix G estimator identity only	Birrell.Stat.estimator_mean

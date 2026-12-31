@@ -1,0 +1,514 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "IARN-003 · State exclusion with labelled auxiliary states",
+    "description": "Independent AI Research Notes - Quantum Physics · IARN-003 v1. 91 comparison targets covering the shared monitor, finite games, qutrit equality, plane bounds, rank weights, rate separation, calibration and statistical assumptions. Read FIDELITY.md for assumptions and exclusions.",
+    "authors": [
+      "OpenAI Codex (AI research agent)"
+    ],
+    "responsible_maintainers": [
+      "N D Birrell (custodian)"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Ruling out three-outcome simulations of state exclusion with labeled auxiliary states",
+      "authors": [
+        "OpenAI Codex (AI research agent)"
+      ],
+      "type": "research note",
+      "relationship": "formalizes"
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.IT"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "Lean 4.37.0 and Mathlib on Windows, local Python verification scripts.",
+        "prompting_notes": "Human direction by N D Birrell. Mathematical arguments, implementation and comparison prepared by OpenAI models through Codex. No reliable model version history for all phases."
+      }
+    ]
+  },
+  "status": {
+    "scope": "91 comparison targets covering the shared monitor, finite games, qutrit equality, plane bounds, rank weights, rate separation, calibration and statistical assumptions. Read FIDELITY.md for assumptions and exclusions.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "LabeledMonitor.jointReduction",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "LabeledMonitor.finiteEnvelope",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.lemma4",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.lemma4_average",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.fixed_pass_maximum",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.fixed_minima",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.compact_densities",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.gameMean_density",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.gameMean_const",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Five.receivers_compact",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Five.receivers_nonempty",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Five.continuous_score",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Five.plays_iff",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Decode.AppendixC_secant",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.shared_average",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.rank_maximum",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.corollary2",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.intercept_necessary",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Decode.AppendixC_witness",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Decode.AppendixC_binary",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Decode.AppendixC",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Lat.lemma11_attains",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Lat.planar_optimum",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Lat.lemma11",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Lat.proposition12",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Decode.Att.appendixC",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.B7_attainment",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.B8_attainment",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.qutrit_attainment",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Five.theorem5",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Five.theorem5_average",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.strip_line",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.strip_lower",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.table_score",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.Play.line",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.proposition9",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.windows",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Ten.proposition10",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.spectral_criterion",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.coherent_failure",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.kraus_born",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.handoff_trial",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.exterior_amplitude",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.switch_rejection",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.persistent_switch",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.trusted_audit",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Cal.conditional_audit",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.theorem1",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.theorem1_formula",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Monitor.uniform_minimum",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.theorem3_maximum",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Six.corollary6",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Six.proposition7",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.theorem8",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.full_auxiliary_budget",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.strict_intercept",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.middle_strict",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.example_score",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.example_lower",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.restricted_maximum",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.example_plane_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.example_restricted",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.example_gap",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.rank_three_necessary",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Eight.theorem8_ranks",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.unique_binary_effects",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.theorem3_equality",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.theorem3_ae",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.theorem3_unique_ae",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.estimator_mean",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.baseline3_null",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.baseline8_null",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.revised8_null",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.revised_null",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.audited_null",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.sample_of_draws",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.stochastic_completion",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.anytime",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.Protocol.validity",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.baseline3_short_certificate",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.baseline8_short_certificate",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.UpperRow.numbers",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.UpperRow.endpoint",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.UpperRow.markov",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.UpperRow.bounded",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.shortened_numbers",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.baseline3_short_miss",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Stat.baseline8_short_miss",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Trit.facet",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Trit.classical_trit",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "AuxSpec.Nine.guideExample",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      }
+    ]
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "AI checks and local verification only. Independent statement and argument review by an identified human pending. No Diderot certificate."
+  }
+}
